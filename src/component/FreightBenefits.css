@@ -1,0 +1,98 @@
+.freight-benefits { --ink: #161d35; color: var(--ink); }
+.freight-benefits .heading span { background: none; color: #ed5900; }
+.freight-benefits p, .freight-tip summary span { color: #495469; line-height: 1.55; }
+
+.freight-load {
+  --tone: #e65304;
+  --light: #ffab45;
+  --wash: #ffeddf;
+  color: #a93b00;
+  background: linear-gradient(135deg, #fff8ef, var(--wash));
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.freight-load.is-shared {
+  --tone: #5743c1;
+  --light: #a998ff;
+  --wash: #e8e5ff;
+  background: linear-gradient(135deg, #f7f6ff, var(--wash));
+  color: #5035b3;
+}
+
+.freight-load > div { padding: clamp(22px, 2.4vw, 36px) clamp(22px, 2.6vw, 40px) 0; }
+.freight-load span {
+  display: inline-block;
+  padding: 6px 13px;
+  background: #ffffffca;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.freight-load h3 { margin: 18px 0 10px; color: var(--ink); font-size: clamp(24px, 2.3vw, 34px); font-weight: 600; letter-spacing: -.035em; }
+.freight-load p { max-width: 47ch; margin-bottom: 12px; }
+.freight-truck { width: 100%; height: auto; display: block; }
+
+.freight-tip {
+  --tone: #087664;
+  --wash: #dbf8eb;
+  border: 1px solid #e2e6ed;
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--wash) -130%, white 65%);
+  overflow: hidden;
+}
+.freight-benefits .row > :nth-child(4) .freight-tip { --tone: #2256c2; --wash: #dfecff; }
+.freight-benefits .row > :nth-child(5) .freight-tip { --tone: #b2366b; --wash: #ffe2ed; }
+.freight-benefits .row > :nth-child(6) .freight-tip { --tone: #9c5500; --wash: #ffedc7; }
+.freight-tip summary {
+  position: relative;
+  display: block;
+  list-style: none;
+  padding: 24px;
+  cursor: pointer;
+  min-height: 232px;
+}
+.freight-tip summary::-webkit-details-marker { display: none; }
+.freight-tip summary:focus-visible { outline: 3px solid var(--tone); outline-offset: -4px; border-radius: 19px; }
+.freight-tip summary::after {
+  content: "+";
+  position: absolute;
+  right: 22px;
+  top: 30px;
+  color: var(--tone);
+  font-size: 25px;
+  line-height: 32px;
+}
+.freight-tip svg { width: 48px; height: 48px; padding: 12px; background: var(--wash); color: var(--tone); border-radius: 15px; }
+.freight-tip strong { display: block; margin: 22px 0 8px; font-size: 20px; letter-spacing: -.03em; line-height: 1.22; }
+.freight-tip summary span, .freight-tip p { font-size: 15px; }
+.freight-tip p { padding: 18px 24px; background: var(--wash); color: var(--ink); }
+.freight-tip[open] { border-color: var(--tone); }
+.freight-tip[open] summary::after { transform: rotate(45deg); }
+.freight-tip[open] svg { background: var(--tone); color: white; }
+@media (max-width: 575px) {
+  .freight-tip summary { min-height: 0; padding: 20px 44px 20px 78px; }
+  .freight-tip svg { position: absolute; left: 16px; top: 20px; }
+  .freight-tip strong { margin-top: 0; }
+  .freight-tip summary::after { top: 16px; right: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .freight-tip, .freight-tip svg, .freight-tip summary::after { transition: transform .24s, background-color .24s, border-color .24s; }
+  .freight-tip[open] p { animation: freight-expand .28s ease-out; }
+  @supports (animation-timeline: view()) {
+    .freight-vehicle { animation: freight-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+  @media (hover: hover) {
+    .freight-tip:hover { transform: translateY(-4px); border-color: var(--tone); }
+    .freight-tip:hover svg { transform: rotate(-8deg) scale(1.06); }
+    .freight-load:hover .freight-vehicle { animation: freight-roll .85s ease-in-out forwards; }
+    .freight-load:hover .freight-wheel { transform-box: fill-box; transform-origin: center; animation: freight-spin .85s ease-in-out; }
+  }
+}
+@keyframes freight-enter { from { transform: translateX(-36px); } to { transform: translateX(0); } }
+@keyframes freight-roll { 50% { transform: translateX(20px); } }
+@keyframes freight-spin { 50% { transform: rotate(72deg); } }
+@keyframes freight-expand { from { opacity: 0; transform: translateY(-6px); } }

@@ -1,4 +1,4 @@
-import FeatureBenefits from "../component/FeatureBenefits";
+import FreightBenefits from "../component/FreightBenefits";
 import { Helmet } from "react-helmet";
 import PrimaryBtn from "../component/btn/PrimaryBtn";
 import SecondaryBtn from "../component/btn/SecondaryBtn";
@@ -8,15 +8,6 @@ import Blog from "../component/Blog";
 import channels from "../images/freight/channel.webp";
 import order from "../images/freight/order.webp";
 import "./Freight.css";
-
-const benefits = [
-  ["rupee", "Compare freight rates", "Compare quotes for the same route, load size and pickup date."],
-  ["truck", "Book a dedicated truck", "Reserve an entire truck with FTL, even if your goods fill only part of it."],
-  ["clock", "Plan your dispatch", "Compare estimated transit times against your delivery deadline."],
-  ["dashboard", "Track your shipments", "Use your tracking number to check the latest shipment updates."],
-  ["parcel", "Share space with PTL", "Ship smaller loads alongside other freight without booking a full truck."],
-  ["growth", "Reach new destinations", "Check carrier coverage using your pickup and delivery PIN codes."],
-];
 
 const faqs = [
   { question: "What is the difference between FTL and PTL?", answer: "Full Truck Load reserves a vehicle for your goods. With Part Truck Load, your goods share a vehicle with other shipments." },
@@ -76,7 +67,7 @@ export default function Freight() {
         </div>
       </section>
 
-      <FeatureBenefits heading="Why ship freight with ParcelX?" benefits={benefits} />
+      <FreightBenefits />
       <div className="section03 container-fluid">
         <Faq title={{ highlight: "Frequently Asked Questions", text: "about FTL and PTL" }} faqs={faqs} />
       </div>

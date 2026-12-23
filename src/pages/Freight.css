@@ -39,14 +39,28 @@
 }
 
 .freight-benefit {
-  background: #f8f9ff;
-  border-radius: 1.25rem;
+  background: #f9f9ff;
+  border-radius: 1rem;
+  color: #12141c;
 }
 
-.freight-benefit i {
-  width: 3.5rem;
-  line-height: 3.5rem;
-  font-size: 1.25rem;
+.freight-benefit svg {
+  width: 60px;
+  height: 60px;
+  padding: 18px;
+  color: white;
+  background: linear-gradient(105deg, #ff390c, var(--primary-color));
+}
+
+.freight-benefit h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  letter-spacing: -.025em;
+}
+
+.freight-benefit p {
+  color: #585960;
+  line-height: 1.75;
+  text-wrap: balance;
 }
 
 @media (max-width: 1100px) {

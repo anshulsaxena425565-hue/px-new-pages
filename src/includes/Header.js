@@ -19,6 +19,7 @@ function Header({item="About", item1="Features", item2="Videsh", item3="Pacex",i
         "/pricing",
         "/volumetric",
         "/secure",
+        "/custom-tracking",
         "/cod-settlements",
         "/ai-courier-allocation",
         "/ftl-ptl"
@@ -78,6 +79,9 @@ function Header({item="About", item1="Features", item2="Videsh", item3="Pacex",i
                                         </li>
                                         <li className="nav-item">
                                             <NavLink onClick={() => setIsOpen(false)} to="/cod-settlements" className={({ isActive }) => isActive ? "nav-active" : ""}>COD Settlements</NavLink>
+                                        </li>
+                                        <li className="nav-item">
+                                            <NavLink onClick={() => setIsOpen(false)} to="/custom-tracking" className={({ isActive }) => isActive ? "nav-active" : ""}>Branded Tracking</NavLink>
                                         </li>
                                     </div>
                                 </ul>

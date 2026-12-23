@@ -3,12 +3,11 @@
 .freight-benefits p, .freight-tip summary span { color: #495469; line-height: 1.55; }
 
 .freight-load {
-  --tone: #e65304;
-  --light: #ffab45;
   --wash: #ffeddf;
   color: #a93b00;
   background: linear-gradient(135deg, #fff8ef, var(--wash));
   border-radius: 26px;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -16,8 +15,6 @@
 }
 
 .freight-load.is-shared {
-  --tone: #5743c1;
-  --light: #a998ff;
   --wash: #e8e5ff;
   background: linear-gradient(135deg, #f7f6ff, var(--wash));
   color: #5035b3;
@@ -34,7 +31,16 @@
 }
 .freight-load h3 { margin: 18px 0 10px; color: var(--ink); font-size: clamp(24px, 2.3vw, 34px); font-weight: 600; letter-spacing: -.035em; }
 .freight-load p { max-width: 47ch; margin-bottom: 12px; }
-.freight-truck { width: 100%; height: auto; display: block; }
+/* The two studio renders share a square image, one vehicle per half. */
+.freight-truck {
+  width: 88%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center top;
+  mix-blend-mode: multiply;
+  margin: 0 auto 4%;
+}
+.is-shared .freight-truck { object-position: center bottom; }
 
 .freight-tip {
   --tone: #087664;
@@ -82,17 +88,11 @@
 @media (prefers-reduced-motion: no-preference) {
   .freight-tip, .freight-tip svg, .freight-tip summary::after { transition: transform .24s, background-color .24s, border-color .24s; }
   .freight-tip[open] p { animation: freight-expand .28s ease-out; }
-  @supports (animation-timeline: view()) {
-    .freight-vehicle { animation: freight-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-  }
+  .freight-truck { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   @media (hover: hover) {
     .freight-tip:hover { transform: translateY(-4px); border-color: var(--tone); }
     .freight-tip:hover svg { transform: rotate(-8deg) scale(1.06); }
-    .freight-load:hover .freight-vehicle { animation: freight-roll .85s ease-in-out forwards; }
-    .freight-load:hover .freight-wheel { transform-box: fill-box; transform-origin: center; animation: freight-spin .85s ease-in-out; }
+    .freight-load:hover .freight-truck { transform: translateY(-3px) scale(1.045); }
   }
 }
-@keyframes freight-enter { from { transform: translateX(-36px); } to { transform: translateX(0); } }
-@keyframes freight-roll { 50% { transform: translateX(20px); } }
-@keyframes freight-spin { 50% { transform: rotate(72deg); } }
 @keyframes freight-expand { from { opacity: 0; transform: translateY(-6px); } }

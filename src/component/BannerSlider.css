@@ -1,0 +1,21 @@
+.features-slider.custom-next, .features-slider.custom-prev{
+    height: 100%;
+    width: 15%;
+    background: transparent;
+    color: transparent;
+    border: 0px solid;
+}
+.features-slider.custom-next:hover ,.features-slider.custom-prev:hover{
+    background-color: transparent;
+      color: transparent;
+}
+.swiper{
+    overflow: hidden !important;
+    padding: 50px 0;
+}
+.swiper-pagination{
+    display: none;
+}
+.swiper-slide-active{
+    scale: 1.1;
+}

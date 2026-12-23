@@ -1,0 +1,18 @@
+{
+  "framework": "create-react-app",
+  "buildCommand": "CI=false GENERATE_SOURCEMAP=false npm run build",
+  "outputDirectory": "build",
+  "redirects": [
+    {
+      "source": "/tracking.php",
+      "destination": "/tracking",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/|static/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

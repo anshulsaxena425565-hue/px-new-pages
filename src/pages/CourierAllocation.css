@@ -1,0 +1,61 @@
+.allocation .heading {
+  font-size: clamp(1.8rem, 2.8vw, 2.75rem);
+  line-height: 1.25;
+}
+
+.allocation h1.heading {
+  font-size: clamp(1.9rem, 3vw, 3.25rem);
+}
+
+.allocation-stat .counter {
+  font-size: clamp(1.65rem, 4.3vw, 4rem);
+  letter-spacing: -.05em;
+}
+
+.allocation-stat::after {
+  content: "";
+  display: block;
+  height: 1.5rem;
+  background: linear-gradient(#dee2e6 0 0) left center / 100% 1px no-repeat,
+              linear-gradient(#dee2e6 0 0) 92% center / 1px 100% no-repeat;
+}
+
+@media (min-width: 992px) {
+  .allocation-stat:nth-child(even) { padding-top: 5rem; }
+}
+
+.allocation-cta {
+  background: radial-gradient(ellipse at top, #ffede6, white 75%);
+  box-shadow: 0 4px 32px #1813280d;
+  border-radius: 1.5rem;
+}
+
+.allocation-tool {
+  --ink: #15151b;
+  --badge: #ff5108;
+  color: var(--ink);
+  border-radius: 1.25rem;
+}
+
+.allocation-tool p, .allocation-tool:hover { color: var(--ink); }
+
+.allocation-tool i {
+  background: var(--badge);
+  color: white;
+  width: 3rem;
+  line-height: 3rem;
+  text-align: center;
+  transform: rotate(45deg);
+}
+
+.allocation-tool:hover h3, .allocation-tool:focus-visible h3 { text-decoration: underline; }
+
+.allocation-tool:focus-visible { outline: 3px solid #171720; outline-offset: -4px; }
+
+.allocation .row > :is(:first-child, :last-child) > .allocation-tool {
+  --ink: white;
+  --badge: white;
+  background: linear-gradient(110deg, #ff3900, var(--primary-color));
+}
+
+.allocation .row > :is(:first-child, :last-child) > .allocation-tool i { color: #15151b; }

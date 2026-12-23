@@ -23,7 +23,8 @@ const clientsData = [
     { image: brand_09 },
     { image: brand_10 },
   ];
-export default function Client() {
+export default function Client({ compact = false }) {
+  if (compact) return <Clients client={clientsData} />;
     
   return (
     <div>

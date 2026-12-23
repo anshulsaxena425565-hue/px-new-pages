@@ -29,6 +29,7 @@ import RefundCancellation from './pages/RefundCancellation';
 import GeneralDataProtectionRegulation from './pages/GeneralDataProtectionRegulation';
 import PolicyCompliance from './pages/PolicyCompliance';
 import BrandedTracking from './pages/BrandedTracking';
+const CourierAllocation = lazy(() => import("./pages/CourierAllocation"));
 const Freight = lazy(() => import("./pages/Freight"));
 const root = document.getElementById("root");
   ReactDOM.createRoot(root).render(
@@ -44,6 +45,11 @@ const root = document.getElementById("root");
           <Route path='/apply' element={<><Apply  /> </>} /> 
           <Route path='/pacex' element={<><Pacex  /> </>} /> 
           <Route path='/contact-us' element={<><ContactUs  /> </>} /> 
+          <Route path="/ai-courier-allocation" element={
+            <Suspense fallback={<p className="text-center py-5" role="status">Loading courier allocation…</p>}>
+              <CourierAllocation />
+            </Suspense>
+          } />
           <Route path="/ftl-ptl" element={<Suspense fallback={<p className="text-center py-5" role="status">Loading freight options…</p>}><Freight /></Suspense>} />
           <Route path='/features' element={<><Features  /> </>} /> 
           <Route path='/tracking_one' element={<><Tracking  /> </>} /> 

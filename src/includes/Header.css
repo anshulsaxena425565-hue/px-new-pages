@@ -50,8 +50,16 @@
 }
 
 .px-group > button[aria-expanded=true] span { transform: translateY(2px) rotate(225deg); }
-.px-links .active, .px-links > a:hover, .px-group > button:hover,
-.px-group > button[aria-expanded=true], .px-panel a:hover, .px-panel a:focus-visible {
+.px-links > a:hover, .px-group > button:hover {
+  color: #ff6600;
+}
+
+.px-links > a.active, .px-group > button:is(.active, [aria-expanded=true]) {
+  color: #ff6600;
+  font-weight: 600;
+}
+
+.px-panel a.active, .px-panel a:hover, .px-panel a:focus-visible {
   color: var(--accent);
   background: var(--wash);
 }

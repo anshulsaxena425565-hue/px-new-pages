@@ -41,6 +41,9 @@ export default function Features() {
                 <p>ParcelX is one of the “one of the fastest-growing end-to-end logistics aggregators end-to-end logistics aggregators. With deep domain expertise and automated solutions, we strive to become the best virtual logistics arm.</p>
                 </div>
                 <FeaturesComp />
+                <div className="col-md-11 mx-auto mt-4">
+                    <PrimaryBtn text="Explore FTL & PTL" href="/ftl-ptl" />
+                </div>
             </div>
         </section>
         <BannerSlider />

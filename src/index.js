@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
+import { lazy, Suspense } from "react";
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { BrowserRouter, Routes, Route } from "react-router";
@@ -28,6 +29,7 @@ import RefundCancellation from './pages/RefundCancellation';
 import GeneralDataProtectionRegulation from './pages/GeneralDataProtectionRegulation';
 import PolicyCompliance from './pages/PolicyCompliance';
 import BrandedTracking from './pages/BrandedTracking';
+const Freight = lazy(() => import("./pages/Freight"));
 const root = document.getElementById("root");
   ReactDOM.createRoot(root).render(
     <BrowserRouter>
@@ -42,6 +44,7 @@ const root = document.getElementById("root");
           <Route path='/apply' element={<><Apply  /> </>} /> 
           <Route path='/pacex' element={<><Pacex  /> </>} /> 
           <Route path='/contact-us' element={<><ContactUs  /> </>} /> 
+          <Route path="/ftl-ptl" element={<Suspense fallback={<p className="text-center py-5" role="status">Loading freight options…</p>}><Freight /></Suspense>} />
           <Route path='/features' element={<><Features  /> </>} /> 
           <Route path='/tracking_one' element={<><Tracking  /> </>} /> 
           <Route path='/tracking' element={<><TrackingNew  /> </>} /> 

@@ -1,0 +1,56 @@
+.freight .heading {
+  font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+  line-height: 1.3;
+}
+
+.freight-hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: 5vw;
+  min-height: 46vw;
+}
+
+/* Mirror only the left half of the supplied truck illustration. */
+.freight-hero::before,
+.freight-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  aspect-ratio: 1.06;
+  background: url("../images/freight/trucks.jpg") left 30% / 200% auto no-repeat;
+  transform: scaleX(-1);
+}
+
+.freight-hero::after {
+  left: 50%;
+  background-position-x: right;
+  transform: none;
+}
+
+.freight-hero .btn {
+  box-shadow: 0 8px 24px #0003;
+}
+
+.freight li + li {
+  margin-top: .75rem;
+}
+
+.freight-benefit {
+  background: #f8f9ff;
+  border-radius: 1.25rem;
+}
+
+.freight-benefit i {
+  width: 3.5rem;
+  line-height: 3.5rem;
+  font-size: 1.25rem;
+}
+
+@media (max-width: 1100px) {
+  .freight-hero {
+    padding-bottom: 48vw;
+  }
+}

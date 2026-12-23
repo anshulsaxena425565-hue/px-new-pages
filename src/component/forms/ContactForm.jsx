@@ -1,6 +1,10 @@
 import React from "react";
 import Swal from "sweetalert2";
+import { useSearchParams } from "react-router-dom";
+
 function ContactForm() {
+  const [params] = useSearchParams();
+  const freight = params.get("service") === "ftl-ptl";
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -52,7 +56,7 @@ function ContactForm() {
 
                 <div className="col-md-12 mb-3">
                     <label className="text-white">What do you want to know?</label>
-                    <textarea name="entry.1366511568" className="form-control" placeholder="Write Questions Here" />
+                    <textarea defaultValue={freight ? "FTL / PTL quote request\nPickup PIN code: \nDelivery PIN code: \nCargo, weight and dimensions: \nPickup date: " : ""} rows={freight ? 6 : undefined} name="entry.1366511568" className="form-control" placeholder="Write Questions Here" />
                 </div>
             </div>
 

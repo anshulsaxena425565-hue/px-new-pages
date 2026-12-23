@@ -18,7 +18,8 @@ function Header({item="About", item1="Features", item2="Videsh", item3="Pacex",i
         "/career",
         "/pricing",
         "/volumetric",
-        "/secure"
+        "/secure",
+        "/ftl-ptl"
     ].includes(location.pathname);
     const productsActive = [
         "/parcel-videsh",
@@ -66,6 +67,9 @@ function Header({item="About", item1="Features", item2="Videsh", item3="Pacex",i
                                         </li>
                                         <li className="nav-item">
                                             <NavLink className={(e)=>{return e.isActive?"nav-active": ""}} onClick={() => setIsOpen(false)} to="/warehousing">{item12}</NavLink>
+                                        </li>
+                                        <li className="nav-item">
+                                            <NavLink onClick={() => setIsOpen(false)} to="/ftl-ptl" className={({ isActive }) => isActive ? "nav-active" : ""}>FTL &amp; PTL</NavLink>
                                         </li>
                                     </div>
                                 </ul>

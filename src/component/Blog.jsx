@@ -4,7 +4,7 @@ import slider02 from '../images/img-box-01.png'
 import slider03 from '../images/img-box-02.png'
 import slider04 from '../images/img-box-03.png'
 import PrimaryBtn from './btn/PrimaryBtn'
-export default function Blog() {
+export default function Blog({ showButton = true }) {
   return (
     <div>
       <section className="section03">
@@ -15,7 +15,7 @@ export default function Blog() {
                     <h2 className="heading mb-0"><span>Shipping Insights:</span> Tips and Tricks for a Smooth Transition</h2>
                   </div>
                   <div className="col-md-5 text-right">
-                    <PrimaryBtn text="All Insights"/>
+                    {showButton && <PrimaryBtn text="All Insights"/>}
                   </div>
                 </div>
                 <div className="row">

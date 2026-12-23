@@ -5,79 +5,88 @@ import SecondaryBtn from "../component/btn/SecondaryBtn";
 import hero from "../images/ai-courier.jpg";
 import "./CourierAllocation.css";
 
+import PrimaryBtn from "../component/btn/PrimaryBtn";
+import Client from "../component/Client";
+import Faq from "../component/Faq";
+import MainTestimonial from "../component/slider/MainTestimonial";
+import shipping from "../images/slider-img-01.png";
+import boxes from "../images/img-box-01.png";
+import packing from "../images/img-box-02.png";
+import delivery from "../images/img-box-03.png";
+
 const register = "https://seller.parcelx.in/register";
 const services = [
-  { name: "Economy", days: 4, price: 48, color: "#007e72" },
-  { name: "Standard", days: 2, price: 62, color: "#6750cf" },
-  { name: "Express", days: 1, price: 95, color: "#c54a00" },
+  ["Lowest cost", "Economy", 48, 4, "Save ₹47 compared with Express when the delivery date is flexible."],
+  ["Within 2 days", "Standard", 62, 2, "Meet the two-day deadline for ₹33 less than Express."],
+  ["Fastest", "Express", 95, 1, "Deliver a day earlier than Standard for an extra ₹33."],
 ];
 
-const priorities = [
-  ["Lowest cost", 4, "With a flexible delivery date, Economy saves ₹47 compared with Express."],
-  ["Within 2 days", 2, "Standard meets the two-day deadline and costs ₹33 less than Express."],
-  ["Fastest", 1, "Only Express arrives tomorrow. It costs ₹33 more than Standard and saves a day."],
+const tools = [
+  ["Courier network", "Find a partner that serves your buyer’s PIN code and supports the payment method they chose.", "/courier-partners"],
+  ["Channel integration", "Bring orders from your online stores into ParcelX before choosing how to ship them.", "/channel-integration"],
+  ["Branded tracking", "Give buyers a place to check delivery updates that looks and feels like your store.", "/custom-tracking"],
+  ["COD settlements", "Plan your next stock purchase around cash collected at delivery.", "/cod-settlements"],
+];
+
+const guides = [
+  [shipping, "Courier selection", "How to weigh a lower rate against an earlier delivery", "#compare"],
+  [boxes, "Parcel size", "Check the volumetric weight of a bulky box", "/volumetric"],
+  [packing, "Freight", "When to book a full truck or share the space", "/ftl-ptl"],
+  [delivery, "Local delivery", "Explore same-day and next-day delivery with PaceX", "/pacex"],
+];
+
+const faqs = [
+  { question: "What is AI courier allocation?", answer: "It helps you choose a courier for each order by comparing available services, shipping rates and estimated delivery times." },
+  { question: "What details do I need?", answer: "Have the pickup and delivery PIN codes, parcel weight and dimensions ready. These details affect service availability and pricing." },
+  { question: "Is the cheapest courier always the best choice?", answer: "For an urgent delivery, check the estimated arrival date first. For a flexible deadline, compare prices among the carriers that can meet it." },
+  { question: "Why do courier options vary by order?", answer: "Coverage, weight limits and available services vary by carrier and route. A courier that accepts one parcel may not accept a larger one." },
+  { question: "How can I follow a shipment after booking?", answer: "Open Tracking and enter the tracking number assigned to your shipment." },
 ];
 
 function CourierDemo() {
-  const [priority, setPriority] = useState(1);
-  const [, deadline, explanation] = priorities[priority];
-  // Illustrative comparison only. Pick the lowest sample price within the deadline.
-  const match = services.find(service => service.days <= deadline);
+  const [choice, setChoice] = useState(1);
+  const [, name, , , reason] = services[choice];
   return (
-    <section id="compare" className="ai-demo row g-0 align-items-center" aria-labelledby="compare-heading">
-      <div className="col-lg-5 pe-lg-5">
-        <span className="ai-label">Interactive example</span>
-        <h2 id="compare-heading">One parcel. <br />Three ways to ship.</h2>
-        <p>Imagine a customer in Mumbai orders a 500 g parcel from your Delhi store. How soon do they need it?</p>
-        <div className="ai-options" role="group" aria-label="Delivery priority">
-          {priorities.map(([label], i) => (
-            <button key={label} type="button" aria-pressed={priority === i} onClick={() => setPriority(i)}>{label}</button>
-          ))}
-        </div>
-        <small>Sample rates and delivery estimates for illustration only.</small>
-      </div>
-      <div className="col-lg-7">
-        <div className="ai-board">
-          <div className="d-flex align-items-center gap-3">
-            <strong>Delhi</strong><span className="ai-route" aria-hidden="true" key={priority}>→</span><strong>Mumbai</strong>
-            <small className="ms-auto">500 g</small>
-          </div>
-          <ul className="list-unstyled my-4">
-            {services.map(service => (
-              <li key={service.name} className={match === service ? "ai-match" : ""}
-                style={{ "--tone": service.color, "--distance": service.days * 25 + "%" }}>
-                <span>{service.name}</span>
-                <span className="ai-line" aria-hidden="true" />
-                <span>{service.days === 1 ? "1 day" : service.days + " days"}</span>
-                <strong>₹{service.price}</strong>
-              </li>
+    <section id="compare" className="ai-demo" aria-labelledby="ai-compare-title">
+      <div className="ai-intro">
+        <span className="ai-label">Try it</span>
+        <div>
+          <h2 id="ai-compare-title">How soon does it need to arrive?</h2>
+          <p>Send a 500 g parcel from Delhi to Mumbai. Choose a priority to see which service fits this order.</p>
+          <div className="ai-options" role="group" aria-label="Delivery priority">
+            {services.map(([label], i) => (
+              <button key={label} type="button" aria-pressed={i === choice} onClick={() => setChoice(i)}>{label}</button>
             ))}
-          </ul>
-          <div aria-live="polite" aria-atomic="true">
-            <div className="ai-result" key={match.name}>
-              <strong>✓ Best fit for this example · {match.name}</strong>
-              <p className="mb-0">{explanation}</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="ai-stats">
+        <div>
+          <strong>500<span> g</span></strong>
+          <h3>Parcel weight</h3>
+          <p>Delhi to Mumbai</p>
+          <div className="ai-track" aria-hidden="true"><i key={choice} /></div>
+        </div>
+        {services.map(([, service, price, days], i) => (
+          <div key={service} className={choice === i ? "ai-match" : ""}>
+            <strong>₹{price}</strong>
+            <h3>{service}</h3>
+            <p>{days === 1 ? "Next day" : `In ${days} days`}</p>
+            <div className="ai-track" aria-hidden="true">
+              {[1, 2, 3, 4].map(day => <span key={day} className={day <= days ? "is-day" : ""} />)}
             </div>
           </div>
-        </div>
+        ))}
+      </div>
+      <div className="ai-verdict" aria-live="polite" aria-atomic="true">
+        <p key={name}><b>{name} fits this order.</b> {reason}</p>
+        <small>Illustrative prices and delivery times. Check your seller account for actual rates.</small>
       </div>
     </section>
   );
 }
 
-const steps = [
-  ["Check the route", "Start with the pickup and delivery PIN codes. If the buyer wants cash on delivery, check COD availability too.", "Explore courier partners", "/courier-partners"],
-  ["Measure the parcel", "A light but bulky box can cost more than its scale weight suggests. Measure the packed order before comparing rates.", "Calculate volumetric weight", "/volumetric"],
-  ["Keep the delivery promise", "Compare arrival estimates with the date you promised at checkout. Once you dispatch, give the buyer a way to follow the parcel.", "Explore branded tracking", "/custom-tracking"],
-];
-
-const faqs = [
-  ["What does AI courier allocation do?", "ParcelX helps you compare courier options for an order using service availability, price and estimated delivery time. The example above explains the trade-off using a simple deadline filter."],
-  ["Why can two orders have different courier options?", "The pickup location, destination PIN code, parcel size and payment method can all affect which services are available. Check the options for each order before booking."],
-  ["Are the prices above what I’ll pay?", "No. The example uses fixed sample prices. Sign in to your seller account and enter your shipment details to see the rates available to you."],
-  ["What if my buyer needs delivery tomorrow?", "Check the estimated arrival date and the pickup cut-off for your location. If today’s pickup has closed, a one-day transit estimate may still mean delivery after tomorrow."],
-  ["Can I use ParcelX for orders from different stores?", "Yes. Connect supported sales channels to bring your orders into ParcelX and review shipping options from one dashboard."],
-];
 
 export default function CourierAllocation() {
   return (
@@ -102,40 +111,44 @@ export default function CourierAllocation() {
             <span aria-hidden="true">✓ Route covered</span><span aria-hidden="true">₹ Rates compared</span>
           </div>
         </section>
+        <section className="ai-brands text-center">
+          <h2>Brands that ship with ParcelX</h2>
+          <Client compact />
+        </section>
         <CourierDemo />
-        <section className="ai-guide">
-          <span className="ai-label">Before you book</span>
-          <h2>Three checks for a better courier choice</h2>
-          <div className="row g-4">
-            {steps.map(([title, text, label, path], i) => (
-              <div className="col-md-4" key={title}>
-                <Link className="ai-step d-flex flex-column h-100" to={path}>
-                  <span aria-hidden="true">0{i + 1}</span>
-                  <h3>{title}</h3><p>{text}</p>
-                  <strong className="mt-auto">{label} ↗</strong>
-                </Link>
-              </div>
+        <section className="ai-cta text-center">
+          <h2>Ready for smarter shipping?</h2>
+          <p>Enter your pickup and delivery PIN codes, parcel size and weight to compare options for your next shipment.</p>
+          <PrimaryBtn text="Get Started" href={register} />
+        </section>
+
+        <section className="ai-tools">
+          <h2>Built for online sellers.<br />Powered by <em>AI.</em></h2>
+          <p>Connect your store, choose a courier and keep customers updated after dispatch.</p>
+          <div className="ai-grid">
+            {tools.map(([title, description, path]) => (
+              <Link to={path} key={path}>
+                <span aria-hidden="true">↗</span>
+                <p>{description}</p>
+                <h3>{title}</h3>
+              </Link>
             ))}
           </div>
-        </section>
-        <section className="ai-questions row g-4">
-          <div className="col-lg-5">
-            <span className="ai-label">Seller questions</span>
-            <h2>Courier allocation,<br /> explained.</h2>
-            <Link to="/contact-us">Ask the ParcelX team ↗</Link>
-          </div>
-          <div className="col-lg-7">
-            {faqs.map(([question, answer]) => (
-              <details key={question}><summary>{question}</summary><p>{answer}</p></details>
-            ))}
-          </div>
-        </section>
-        <section className="ai-end text-center">
-          <h2>Ready to compare your own orders?</h2>
-          <p>Enter your parcel details in ParcelX to see available couriers and rates.</p>
-          <SecondaryBtn text="Create a seller account" href={register} />
         </section>
       </div>
+      <div className="container-fluid">
+        <Faq title={{ highlight: "Frequently Asked Questions", text: "about AI courier allocation" }} faqs={faqs} />
+      </div>
+      <MainTestimonial />
+      <section className="ai-wrap ai-insights">
+        <h2><em>Shipping insights.</em> Plan your next dispatch.</h2>
+        <div>
+          {guides.map(([image, topic, title, path], i) => {
+            const content = <><img src={image} loading="lazy" alt="" /><div><small>{topic}</small><h3>{title}</h3></div></>;
+            return i === 0 ? <a key={path} href={path}>{content}</a> : <Link key={path} to={path}>{content}</Link>;
+          })}
+        </div>
+      </section>
     </main>
   );
 }

@@ -1,97 +1,141 @@
+import { useState } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
-import Client from "../component/Client";
-import Counter from "../component/Counter";
-import PrimaryBtn from "../component/btn/PrimaryBtn";
 import SecondaryBtn from "../component/btn/SecondaryBtn";
-import Faq from "../component/Faq";
-import MainTestimonial from "../component/slider/MainTestimonial";
-import Blog from "../component/Blog";
 import hero from "../images/ai-courier.jpg";
 import "./CourierAllocation.css";
 
 const register = "https://seller.parcelx.in/register";
-const stats = [
-  ["20+", "Courier partners", "Compare carriers for each order"],
-  ["29,000+", "PIN codes", "Check delivery coverage in India"],
-  ["50K", "Customers", "Across the ParcelX network"],
-  ["220+", "Countries", "Reach international buyers"],
+const services = [
+  { name: "Economy", days: 4, price: 48, color: "#007e72" },
+  { name: "Standard", days: 2, price: 62, color: "#6750cf" },
+  { name: "Express", days: 1, price: 95, color: "#c54a00" },
 ];
 
-const tools = [
-  ["Courier selection", "See which carriers serve both the pickup and delivery PIN codes for your order.", "/courier-partners"],
-  ["Rate comparison", "Compare shipping costs for the same route and parcel weight before you book.", "/shipmentrate"],
-  ["Channel integration", "Bring orders from your online stores into one place so you can plan dispatches together.", "/channel-integration"],
-  ["Shipment tracking", "Follow a parcel from pickup to delivery with its tracking number.", "/tracking"],
+const priorities = [
+  ["Lowest cost", 4, "With a flexible delivery date, Economy saves ₹47 compared with Express."],
+  ["Within 2 days", 2, "Standard meets the two-day deadline and costs ₹33 less than Express."],
+  ["Fastest", 1, "Only Express arrives tomorrow. It costs ₹33 more than Standard and saves a day."],
+];
+
+function CourierDemo() {
+  const [priority, setPriority] = useState(1);
+  const [, deadline, explanation] = priorities[priority];
+  // Illustrative comparison only. Pick the lowest sample price within the deadline.
+  const match = services.find(service => service.days <= deadline);
+  return (
+    <section id="compare" className="ai-demo row g-0 align-items-center" aria-labelledby="compare-heading">
+      <div className="col-lg-5 pe-lg-5">
+        <span className="ai-label">Interactive example</span>
+        <h2 id="compare-heading">One parcel. <br />Three ways to ship.</h2>
+        <p>Imagine a customer in Mumbai orders a 500 g parcel from your Delhi store. How soon do they need it?</p>
+        <div className="ai-options" role="group" aria-label="Delivery priority">
+          {priorities.map(([label], i) => (
+            <button key={label} type="button" aria-pressed={priority === i} onClick={() => setPriority(i)}>{label}</button>
+          ))}
+        </div>
+        <small>Sample rates and delivery estimates for illustration only.</small>
+      </div>
+      <div className="col-lg-7">
+        <div className="ai-board">
+          <div className="d-flex align-items-center gap-3">
+            <strong>Delhi</strong><span className="ai-route" aria-hidden="true" key={priority}>→</span><strong>Mumbai</strong>
+            <small className="ms-auto">500 g</small>
+          </div>
+          <ul className="list-unstyled my-4">
+            {services.map(service => (
+              <li key={service.name} className={match === service ? "ai-match" : ""}
+                style={{ "--tone": service.color, "--distance": service.days * 25 + "%" }}>
+                <span>{service.name}</span>
+                <span className="ai-line" aria-hidden="true" />
+                <span>{service.days === 1 ? "1 day" : service.days + " days"}</span>
+                <strong>₹{service.price}</strong>
+              </li>
+            ))}
+          </ul>
+          <div aria-live="polite" aria-atomic="true">
+            <div className="ai-result" key={match.name}>
+              <strong>✓ Best fit for this example · {match.name}</strong>
+              <p className="mb-0">{explanation}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const steps = [
+  ["Check the route", "Start with the pickup and delivery PIN codes. If the buyer wants cash on delivery, check COD availability too.", "Explore courier partners", "/courier-partners"],
+  ["Measure the parcel", "A light but bulky box can cost more than its scale weight suggests. Measure the packed order before comparing rates.", "Calculate volumetric weight", "/volumetric"],
+  ["Keep the delivery promise", "Compare arrival estimates with the date you promised at checkout. Once you dispatch, give the buyer a way to follow the parcel.", "Explore branded tracking", "/custom-tracking"],
 ];
 
 const faqs = [
-  { question: "What is AI courier allocation?", answer: "It helps you choose a courier for each order by comparing available services, shipping rates and estimated delivery times." },
-  { question: "What details do I need?", answer: "Have the pickup and delivery PIN codes, parcel weight and dimensions ready. These details affect service availability and pricing." },
-  { question: "Is the cheapest courier always the best choice?", answer: "For an urgent delivery, check the estimated arrival date first. For a flexible deadline, compare prices among the carriers that can meet it." },
-  { question: "Why do courier options vary by order?", answer: "Coverage, weight limits and available services vary by carrier and route. A courier that accepts one parcel may not accept a larger one." },
-  { question: "How can I follow a shipment after booking?", answer: "Open Tracking and enter the tracking number assigned to your shipment." },
+  ["What does AI courier allocation do?", "ParcelX helps you compare courier options for an order using service availability, price and estimated delivery time. The example above explains the trade-off using a simple deadline filter."],
+  ["Why can two orders have different courier options?", "The pickup location, destination PIN code, parcel size and payment method can all affect which services are available. Check the options for each order before booking."],
+  ["Are the prices above what I’ll pay?", "No. The example uses fixed sample prices. Sign in to your seller account and enter your shipment details to see the rates available to you."],
+  ["What if my buyer needs delivery tomorrow?", "Check the estimated arrival date and the pickup cut-off for your location. If today’s pickup has closed, a one-day transit estimate may still mean delivery after tomorrow."],
+  ["Can I use ParcelX for orders from different stores?", "Yes. Connect supported sales channels to bring your orders into ParcelX and review shipping options from one dashboard."],
 ];
 
 export default function CourierAllocation() {
   return (
     <main className="allocation">
-      <Helmet><title>AI Courier Allocation | ParcelX</title></Helmet>
-      <div className="container-fluid">
-        <section className="col-md-11 mx-auto row align-items-center pt-4">
-          <div className="col-lg-5 px-0">
-            <h1 className="heading">The Ultimate AI<br />Courier Allocation Model</h1>
-            <p className="heading-des mb-4">Choose a courier for each order with ParcelX AI. Compare rates, delivery times and coverage for your route.</p>
-            <SecondaryBtn text="Get Started" href={register} />
+      <Helmet>
+        <title>AI Courier Allocation for Online Sellers | ParcelX</title>
+        <meta name="description" content="Compare courier coverage, cost and delivery time for each order. Try a shipping example and see how a delivery deadline changes the best option." />
+      </Helmet>
+      <div className="ai-wrap">
+        <section className="ai-hero row g-0 align-items-center">
+          <div className="col-lg-6">
+            <span className="ai-label">AI Courier Allocation</span>
+            <h1>Choose the right <br />courier for <em>every order.</em></h1>
+            <p>ParcelX helps you compare couriers that serve your buyer’s PIN code. See when it pays to ship faster and when a lower rate works just as well.</p>
+            <div className="d-flex flex-wrap gap-3 align-items-center">
+              <SecondaryBtn text="Start shipping" href={register} />
+              <a className="ai-try" href="#compare">Try the example <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
-          <div className="col-lg-7 px-0">
-            <img src={hero} width="1536" height="1024" className="img-fluid" alt="ParcelX AI connecting a shipment with four courier services" />
-          </div>
-        </section>
-        <section className="text-center">
-          <h2 className="f-18 fw-500">Brands that ship with ParcelX</h2>
-          <Client compact />
-        </section>
-
-        <section className="section03 container">
-          <p className="col-lg-8 mx-auto mb-5">A courier that works well for one route may cost more or take longer on another. Compare the options for each parcel across the ParcelX network.</p>
-          <div className="row gy-4">
-            {stats.map(([value, label, detail]) => (
-              <div key={label} className="col-6 col-lg-3 allocation-stat">
-                <Counter value={value} label={label} />
-                <p className="small px-3 text-muted">{detail}</p>
-              </div>
-            ))}
+          <div className="ai-art col-lg-6">
+            <img src={hero} width="1536" height="1024" alt="ParcelX AI comparing four courier options" />
+            <span aria-hidden="true">✓ Route covered</span><span aria-hidden="true">₹ Rates compared</span>
           </div>
         </section>
-
-        <section className="allocation-cta col-lg-9 mx-auto text-center border py-5 px-3 my-5">
-          <h2 className="heading">Ready for smarter shipping?</h2>
-          <p className="mb-4">Create a ParcelX account to compare courier options for your next order.</p>
-          <PrimaryBtn text="Get Started" href={register} />
-        </section>
-
-        <section className="section03 col-md-11 mx-auto">
-          <h2 className="heading">Designed for sellers.<br />Powered by <span>AI.</span></h2>
-          <p className="mb-4">Explore the tools you can use before and after choosing a courier.</p>
+        <CourierDemo />
+        <section className="ai-guide">
+          <span className="ai-label">Before you book</span>
+          <h2>Three checks for a better courier choice</h2>
           <div className="row g-4">
-            {tools.map(([title, text, path], index) => (
-              <div key={path} className={["col-md-6", "col-md-6", "col-md-8", "col-md-4"][index]}>
-                <Link to={path} className="allocation-tool d-flex flex-column justify-content-between gap-4 h-100 border p-4">
-                  <div className="d-flex gap-3 justify-content-between">
-                    <p className="mb-0">{text}</p>
-                    <i aria-hidden="true" className="fas fa-arrow-up rounded-circle flex-shrink-0" />
-                  </div>
-                  <h3 className="mb-0">{title}</h3>
+            {steps.map(([title, text, label, path], i) => (
+              <div className="col-md-4" key={title}>
+                <Link className="ai-step d-flex flex-column h-100" to={path}>
+                  <span aria-hidden="true">0{i + 1}</span>
+                  <h3>{title}</h3><p>{text}</p>
+                  <strong className="mt-auto">{label} ↗</strong>
                 </Link>
               </div>
             ))}
           </div>
         </section>
-        <Faq title={{ highlight: "Frequently Asked Questions", text: "about AI courier allocation" }} faqs={faqs} />
+        <section className="ai-questions row g-4">
+          <div className="col-lg-5">
+            <span className="ai-label">Seller questions</span>
+            <h2>Courier allocation,<br /> explained.</h2>
+            <Link to="/contact-us">Ask the ParcelX team ↗</Link>
+          </div>
+          <div className="col-lg-7">
+            {faqs.map(([question, answer]) => (
+              <details key={question}><summary>{question}</summary><p>{answer}</p></details>
+            ))}
+          </div>
+        </section>
+        <section className="ai-end text-center">
+          <h2>Ready to compare your own orders?</h2>
+          <p>Enter your parcel details in ParcelX to see available couriers and rates.</p>
+          <SecondaryBtn text="Create a seller account" href={register} />
+        </section>
       </div>
-      <MainTestimonial />
-      <Blog showButton={false} />
     </main>
   );
 }

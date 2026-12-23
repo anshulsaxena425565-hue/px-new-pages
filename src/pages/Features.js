@@ -42,6 +42,7 @@ export default function Features() {
                 </div>
                 <FeaturesComp />
                 <div className="col-md-11 mx-auto mt-4 d-flex flex-wrap gap-3">
+                    <PrimaryBtn text="COD Settlements" href="/cod-settlements" />
                     <PrimaryBtn text="AI Courier Allocation" href="/ai-courier-allocation" />
                     <PrimaryBtn text="Explore FTL & PTL" href="/ftl-ptl" />
                 </div>
@@ -89,6 +90,7 @@ export default function Features() {
                         <div className='col-md-7 mb-3'>
                             <h2 className='heading'><span>Timely COD Remittance:</span> We know how important money is.</h2>
                             <p>At ParcelX, we understand the critical importance of a healthy cash flow for your business. That's why we prioritize timely COD remittance. With our efficient systems, you won't have to endure long waiting periods for your Cash on Delivery payments to reach your bank account, ensuring you have swift access to your funds for seamless operations and continued growth.</p>
+                            <PrimaryBtn text="Explore COD Settlements" href="/cod-settlements" />
                         </div>
                     </div>
                 </div>

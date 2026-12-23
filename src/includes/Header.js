@@ -19,6 +19,7 @@ function Header({item="About", item1="Features", item2="Videsh", item3="Pacex",i
         "/pricing",
         "/volumetric",
         "/secure",
+        "/cod-settlements",
         "/ai-courier-allocation",
         "/ftl-ptl"
     ].includes(location.pathname);
@@ -74,6 +75,9 @@ function Header({item="About", item1="Features", item2="Videsh", item3="Pacex",i
                                         </li>
                                         <li className="nav-item">
                                             <NavLink onClick={() => setIsOpen(false)} to="/ai-courier-allocation" className={({ isActive }) => isActive ? "nav-active" : ""}>AI Courier Allocation</NavLink>
+                                        </li>
+                                        <li className="nav-item">
+                                            <NavLink onClick={() => setIsOpen(false)} to="/cod-settlements" className={({ isActive }) => isActive ? "nav-active" : ""}>COD Settlements</NavLink>
                                         </li>
                                     </div>
                                 </ul>

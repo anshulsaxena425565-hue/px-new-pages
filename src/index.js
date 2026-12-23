@@ -29,6 +29,7 @@ import RefundCancellation from './pages/RefundCancellation';
 import GeneralDataProtectionRegulation from './pages/GeneralDataProtectionRegulation';
 import PolicyCompliance from './pages/PolicyCompliance';
 import BrandedTracking from './pages/BrandedTracking';
+const CodSettlements = lazy(() => import("./pages/CodSettlements"));
 const CourierAllocation = lazy(() => import("./pages/CourierAllocation"));
 const Freight = lazy(() => import("./pages/Freight"));
 const root = document.getElementById("root");
@@ -45,6 +46,11 @@ const root = document.getElementById("root");
           <Route path='/apply' element={<><Apply  /> </>} /> 
           <Route path='/pacex' element={<><Pacex  /> </>} /> 
           <Route path='/contact-us' element={<><ContactUs  /> </>} /> 
+          <Route path="/cod-settlements" element={
+            <Suspense fallback={<p className="text-center py-5" role="status">Loading COD settlements…</p>}>
+              <CodSettlements />
+            </Suspense>
+          } />
           <Route path="/ai-courier-allocation" element={
             <Suspense fallback={<p className="text-center py-5" role="status">Loading courier allocation…</p>}>
               <CourierAllocation />

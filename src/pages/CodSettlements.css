@@ -1,0 +1,14 @@
+.cod-page .heading {
+  font-size: clamp(1.8rem, 2.8vw, 2.75rem);
+  line-height: 1.25;
+}
+
+.cod-tool {
+  background: #f7f8fa;
+  border-radius: 1rem;
+}
+
+.cod-tool img {
+  height: clamp(9rem, 15vw, 14rem);
+  object-fit: contain;
+}

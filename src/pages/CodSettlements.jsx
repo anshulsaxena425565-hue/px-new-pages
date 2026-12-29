@@ -8,17 +8,17 @@ import Blog from "../component/Blog";
 import hero from "../images/cod/hero.jpg";
 import reports from "../images/cod/reports.webp";
 import rates from "../images/cod/rates.webp";
-import pickup from "../images/cod/pickup.webp";
+import ndr from "../images/cod/ndr.svg";
 import kyc from "../images/cod/kyc.webp";
-import customer from "../images/cod/customer.webp";
+import tracking from "../images/cod/tracking.svg";
 import "./CodSettlements.css";
 
 const tools = [
   [reports, "Shipping reports", "Review shipment activity and compare order volumes over time."],
   [rates, "Rate calculator and shipping modes", "Compare courier rates and delivery options before you dispatch."],
-  [pickup, "Schedule a pickup", "Choose a date for your courier to collect the parcels."],
+  [ndr, "NDR management", "Review failed delivery attempts and follow up with buyers to arrange redelivery."],
   [kyc, "KYC verification", "Complete your business verification during onboarding."],
-  [customer, "Customer details", "Keep recipient names and contact details with each order."],
+  [tracking, "Branded tracking", "Let buyers follow their COD orders on a tracking page with your store’s branding."],
 ];
 
 const benefits = [
@@ -68,7 +68,7 @@ export default function CodSettlements() {
         <section className="cod-solutions col-md-11 mx-auto py-5">
           <span className="cod-eyebrow d-inline-block mb-3">Solutions</span>
           <h2 className="heading col-lg-8">Domestic shipping tools for COD orders</h2>
-          <p className="mb-4">Set up your account, compare rates and manage pickups from one dashboard.</p>
+          <p className="mb-4">Compare rates, track COD orders and follow up on missed deliveries.</p>
           <div className="row g-4">
             {tools.map(([image, title, text], index) => (
               <div className={index < 2 ? "col-md-6" : "col-md-4"} key={title}>

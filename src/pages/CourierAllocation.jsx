@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import SecondaryBtn from "../component/btn/SecondaryBtn";
 import animatedHero from "../images/ai-courier.gif";
+import animatedWebp from "../images/ai-courier.webp";
 import hero from "../images/ai-courier.jpg";
 import "./CourierAllocation.css";
 
@@ -95,6 +96,7 @@ function CourierArtwork() {
     <div className="ai-art col-lg-6">
       <picture>
         <source media="(prefers-reduced-motion: reduce)" srcSet={hero} />
+        {!paused && <source type="image/webp" srcSet={animatedWebp} />}
         <img src={paused ? hero : animatedHero} width="960" height="640" alt="Parcels moving between the ParcelX AI hub and four couriers" />
       </picture>
       <button className="ai-motion" type="button" aria-label={paused ? "Play parcel animation" : "Pause parcel animation"}

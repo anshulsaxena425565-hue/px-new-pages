@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import SecondaryBtn from "../component/btn/SecondaryBtn";
+import animatedHero from "../images/ai-courier.gif";
 import hero from "../images/ai-courier.jpg";
 import "./CourierAllocation.css";
 
@@ -88,6 +89,25 @@ function CourierDemo() {
 }
 
 
+function CourierArtwork() {
+  const [paused, setPaused] = useState(false);
+  return (
+    <div className="ai-art col-lg-6">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcSet={hero} />
+        <img src={paused ? hero : animatedHero} width="960" height="640" alt="Parcels moving between the ParcelX AI hub and four couriers" />
+      </picture>
+      <button className="ai-motion" type="button" aria-label={paused ? "Play parcel animation" : "Pause parcel animation"}
+        onClick={() => setPaused(value => !value)}>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d={paused ? "M4 2v12l10-6z" : "M3 2h4v12H3zm6 0h4v12H9z"} />
+        </svg>
+      </button>
+      <span aria-hidden="true">✓ Route covered</span><span aria-hidden="true">₹ Rates compared</span>
+    </div>
+  );
+}
+
 export default function CourierAllocation() {
   return (
     <main className="allocation">
@@ -106,10 +126,7 @@ export default function CourierAllocation() {
               <a className="ai-try" href="#compare">Try the example <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <div className="ai-art col-lg-6">
-            <img src={hero} width="1536" height="1024" alt="ParcelX AI comparing four courier options" />
-            <span aria-hidden="true">✓ Route covered</span><span aria-hidden="true">₹ Rates compared</span>
-          </div>
+          <CourierArtwork />
         </section>
         <section className="ai-brands text-center">
           <h2>Brands that ship with ParcelX</h2>

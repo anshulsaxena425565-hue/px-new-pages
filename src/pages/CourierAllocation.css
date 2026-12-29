@@ -146,3 +146,21 @@
 @keyframes ai-arrive { from { opacity: 0; transform: translateY(12px); } }
 @keyframes ai-float { 50% { transform: translateY(-7px); } }
 @keyframes ai-travel { from { margin-left: 0; } }
+
+.ai-motion {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #dee3ec;
+  background: #fff;
+  color: var(--ink);
+}
+.ai-motion:hover { color: #bc4800; border-color: var(--orange); }
+@media (prefers-reduced-motion: reduce) {
+  .ai-motion { display: none; }
+}

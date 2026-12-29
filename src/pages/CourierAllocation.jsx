@@ -18,9 +18,9 @@ import delivery from "../images/img-box-03.png";
 
 const register = "https://seller.parcelx.in/register";
 const services = [
-  ["Lowest cost", "Economy", 48, 4, "Save ₹47 compared with Express when the delivery date is flexible."],
-  ["Within 2 days", "Standard", 62, 2, "Meet the two-day deadline for ₹33 less than Express."],
-  ["Fastest", "Express", 95, 1, "Deliver a day earlier than Standard for an extra ₹33."],
+  ["Lowest cost", "Economy", 48, 4, "Save ₹47", "Arrives in four days for ₹47 less than Express."],
+  ["Within 2 days", "Standard", 62, 2, "Save ₹33", "Meet your two-day deadline for less than Express."],
+  ["Fastest", "Express", 95, 1, "1 day faster", "Arrives tomorrow for ₹33 more than Standard."],
 ];
 
 const tools = [
@@ -45,22 +45,28 @@ const faqs = [
   { question: "How can I follow a shipment after booking?", answer: "Open Tracking and enter the tracking number assigned to your shipment." },
 ];
 
+const serviceIcons = [
+  "M6 4h12M6 9h12M7 4a5 5 0 0 1 0 10H6l9 7",
+  "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l4 2",
+  "M14 2 4 14h7l-1 8 10-12h-7Z",
+];
+
 function CourierDemo() {
   const [choice, setChoice] = useState(1);
-  const [, name, , , reason] = services[choice];
+  const [, name, , , benefit, reason] = services[choice];
   return (
-    <section id="compare" className="ai-demo" aria-labelledby="ai-compare-title">
+    <section id="compare" className="ai-demo" data-service={name} aria-labelledby="ai-compare-title">
       <div>
         <span className="ai-label">Courier comparison</span>
-        <h2 id="ai-compare-title">Speed or savings<span>?</span></h2>
-        <p>Choose what matters for this order and see which service ParcelX recommends.</p>
+        <h2 id="ai-compare-title">Speed or <span>savings?</span></h2>
+        <p>Pick a priority to find the best rate for your 500 g parcel.</p>
         <div className="ai-options" role="group" aria-label="Delivery priority">
           {services.map(([label], i) => (
             <button key={label} type="button" aria-pressed={choice === i} onClick={() => setChoice(i)}>{label}</button>
           ))}
         </div>
         <div className="ai-verdict" aria-live="polite" aria-atomic="true">
-          <p key={name}><b>Why {name}?</b>{reason}</p>
+          <p key={name}><b>{name} <em>{benefit}</em></b>{reason}</p>
         </div>
       </div>
       <div className="ai-quotes">
@@ -74,10 +80,15 @@ function CourierDemo() {
           </span>
           Mumbai
         </div>
-        <div className="ai-row ai-head"><span>500 g parcel</span><span>Delivery</span><span>Rate</span></div>
+        <div className="ai-row ai-head"><span>Service</span><span>Delivery</span><span>Rate</span></div>
         {services.map(([, service, price, days], i) => (
-          <div key={service} className={choice === i ? "ai-row ai-pick" : "ai-row"}>
-            <b>{service}</b>
+          <div key={service} data-service={service} className={choice === i ? "ai-row ai-pick" : "ai-row"}>
+            <b>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d={serviceIcons[i]} />
+              </svg>
+              {service}
+            </b>
             <span>{days === 1 ? "Next day" : `In ${days} days`}</span>
             <strong>₹{price}</strong>
           </div>

@@ -34,41 +34,55 @@
 .ai-brands .marquee-container { mask-image: linear-gradient(90deg, transparent, black 8% 92%, transparent); }
 .ai-brands img { filter: grayscale(1); transition: filter .25s; }
 .ai-brands img:hover { filter: none; }
+.ai-demo [data-service="Economy"], .ai-demo[data-service="Economy"] { --tone: #00775e; --tint: #dcf9ef; --glow: #50e4ba; }
+.ai-demo [data-service="Standard"], .ai-demo[data-service="Standard"] { --tone: #bd4600; --tint: #ffeddf; --glow: #ff924e; }
+.ai-demo [data-service="Express"], .ai-demo[data-service="Express"] { --tone: #6541cb; --tint: #eee9ff; --glow: #af98ff; }
 .ai-demo {
   margin: clamp(60px, 8vw, 118px) auto; scroll-margin-top: 110px;
-  display: grid; grid-template-columns: 1fr 1.12fr; align-items: center; gap: 6%;
-  padding: clamp(30px, 5vw, 76px); border-radius: 32px;
-  background: radial-gradient(ellipse at 95% 100%, #ffdfc6, transparent 62%), #fff8f2;
+  display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 5%;
+  padding: clamp(32px, 4vw, 64px); border-radius: 32px;
+  background: radial-gradient(ellipse at 0 0, #ffd7ba, transparent 52%),
+    radial-gradient(ellipse at 100% 0, #b3f4ec, transparent 48%),
+    radial-gradient(ellipse at 83% 105%, #c3b4ff, transparent 58%), #fff9f6;
 }
-.ai-demo h2 { margin-bottom: 16px; }
-.ai-demo h2 span { color: var(--orange); }
-.ai-demo p { max-width: 42ch; margin: 0; }
+.ai-demo h2 { margin-bottom: 14px; }
+.ai-demo h2 span { color: #e35200; }
+.ai-demo p { max-width: 38ch; margin: 0; }
 .ai-options {
-  display: inline-flex; padding: 4px; border: 1px solid #ebded3;
-  background: white; border-radius: 30px; margin: 24px 0;
+  display: inline-flex; padding: 5px; background: #ffffffed; border-radius: 32px;
+  margin: 24px 0; box-shadow: 0 4px 18px #372b6110;
 }
 .ai-options button {
   background: transparent; border: none; border-radius: inherit; padding: 0 clamp(12px, 1.2vw, 20px);
   min-height: 44px; color: #444c60; font-size: 14px; font-weight: 600;
 }
-.ai-options button:hover { color: #ba4600; }
-.ai-options [aria-pressed=true], .ai-options [aria-pressed=true]:hover { color: white; background: var(--ink); }
-.ai-verdict { border-left: 3px solid var(--orange); padding-left: 16px; font-size: 15px; }
-.ai-verdict b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 3px; }
+.ai-options button:hover { background: #f2f1fa; }
+.ai-options button[aria-pressed=true] { color: white; background: var(--tone); }
+.ai-verdict { font-size: 15px; }
+.ai-verdict b { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 21px; margin-bottom: 6px; }
+.ai-verdict em { background: var(--tint); color: var(--tone); font-style: normal; font-size: 14px; padding: 3px 11px; border-radius: 30px; }
 .ai-quotes {
-  padding: clamp(20px, 2.4vw, 36px); border-radius: 22px; background: white;
-  border: 1px solid #f2e5da; box-shadow: 0 20px 50px #8a481517, 0 3px 8px #873e0e08;
+  --pad: clamp(16px, 2vw, 30px);
+  padding: 0 var(--pad) 18px; border-radius: 22px; background: white; overflow: hidden;
+  box-shadow: 0 20px 45px #37255920, 0 3px 6px #3725590a;
 }
-.ai-route { display: flex; align-items: center; gap: 16px; font-size: 21px; font-weight: 600; margin: 4px 0 28px; }
-.ai-route span { flex: 1; position: relative; border-top: 2px dashed #ffc297; }
-.ai-route svg { position: absolute; width: 38px; padding: 5px; top: -20px; left: calc(50% - 19px); color: var(--orange); background: white; }
-.ai-row { display: grid; grid-template-columns: 46% 34% 20%; align-items: center; padding: 14px; font-size: 15px; }
+.ai-route {
+  display: flex; align-items: center; gap: 18px; font-size: 21px; font-weight: 600; color: white;
+  margin: 0 calc(-1 * var(--pad)) 18px; padding: 26px var(--pad);
+  background: radial-gradient(#ffffff1a 1px, transparent 1px) 0 0 / 12px 12px, linear-gradient(110deg,#151c3d,#40337c);
+}
+.ai-route span { flex: 1; position: relative; border-top: 2px dashed var(--glow); }
+.ai-route svg { position: absolute; width: 40px; padding: 8px; top: -21px; left: calc(50% - 20px); color: var(--tone); background: var(--tint); border-radius: 50%; box-shadow: 0 0 0 5px #ffffff18; }
+.ai-row { display: grid; grid-template-columns: 49% 31% 20%; align-items: center; padding: 12px; font-size: 15px; }
 .ai-row > :last-child { text-align: right; }
 .ai-row strong { font-size: 20px; }
-.ai-head { font-size: 13px; color: #61687b; border-bottom: 1px solid #ececf2; padding-block: 0 12px; }
-.ai-pick { background: #fff3e9; border-radius: 12px; box-shadow: inset 0 0 0 1px #ffbf92; }
-.ai-pick b::after { content: "✓"; display: inline-block; margin-left: 7px; background: #127358; color: white; font: bold 12px/18px sans-serif; width: 18px; text-align: center; border-radius: 50%; }
-.ai-quotes small { display: block; font-size: 12px; color: #61687b; border-top: 1px solid #ececf2; padding-top: 16px; }
+.ai-row b { display: flex; align-items: center; gap: 8px; }
+.ai-row svg { width: 34px; padding: 7px; border-radius: 11px; background: var(--tint); color: var(--tone); }
+.ai-head { font-size: 13px; color: #61687b; padding-top: 0; }
+.ai-pick { background: var(--tint); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--glow); color: var(--tone); }
+.ai-pick svg { background: var(--tone); color: white; }
+.ai-pick b::after { content: "✓"; font-weight: bold; }
+.ai-quotes small { display: block; font-size: 12px; color: #61687b; border-top: 1px solid #ececf2; padding-top: 14px; margin-top: 10px; }
 @media (max-width: 960px) {
   .ai-demo { grid-template-columns: 1fr; gap: 24px; max-width: 640px; }
 }
@@ -77,13 +91,15 @@
   .ai-demo > div:first-child { padding-inline: 4px; }
   .ai-options { display: flex; margin: 18px 0; }
   .ai-options button { flex: 1 1 auto; padding: 0 4px; font-size: 12px; }
-  .ai-quotes { padding: 18px 10px; border-radius: 16px; }
-  .ai-route { font-size: 18px; margin: 4px 6px 24px; }
+  .ai-quotes { --pad: 10px; border-radius: 16px; }
+  .ai-route { font-size: 18px; padding: 20px 16px; gap: 10px; }
   .ai-row { padding-inline: 6px; font-size: 13px; }
+  .ai-row b { gap: 4px; }
+  .ai-row svg { width: 24px; padding: 4px; border-radius: 7px; }
   .ai-row strong { font-size: 17px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ai-verdict p, .ai-pick b::after { animation: ai-arrive .3s ease-out; }
+  .ai-verdict p, .ai-pick svg { animation: ai-arrive .3s ease-out; }
   .ai-route svg { animation: ai-drive .7s ease-out; }
   .ai-row, .ai-options button { transition: background-color .25s, box-shadow .25s; }
 }

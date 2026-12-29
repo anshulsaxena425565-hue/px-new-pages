@@ -10,7 +10,7 @@ import reports from "../images/cod/reports.webp";
 import rates from "../images/cod/rates.webp";
 import ndr from "../images/cod/ndr.svg";
 import kyc from "../images/cod/kyc.webp";
-import tracking from "../images/cod/tracking.svg";
+import tracking from "../images/cod/tracking.webp";
 import "./CodSettlements.css";
 
 const tools = [

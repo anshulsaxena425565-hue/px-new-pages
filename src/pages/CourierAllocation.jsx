@@ -45,68 +45,48 @@ const faqs = [
   { question: "How can I follow a shipment after booking?", answer: "Open Tracking and enter the tracking number assigned to your shipment." },
 ];
 
-function ServiceArt({ days }) {
-  return (
-    <svg className="ai-vehicle" viewBox="0 0 150 100" aria-hidden="true" fill="currentColor">
-      <circle cx="80" cy="51" r="44" opacity=".1" />
-      <ellipse cx="79" cy="89" rx="56" ry="4" opacity=".15" />
-      <g>
-        <path d="M12 51h16M5 61h19M19 71h10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" opacity=".5" />
-        {days === 4 ? (
-          <>
-            <path d="M41 32l37-16 37 16v42L78 90 41 74Z" />
-            <path d="M41 32l37 16 37-16-37-16Z" fill="white" opacity=".45" />
-            <path d="M78 48v42l37-16V32Z" fill="#142547" opacity=".23" />
-            <path d="M55 26l38 16v16l9-4V38L65 22ZM48 58l16 7v7l-16-7Z" fill="white" opacity=".9" />
-          </>
-        ) : days === 2 ? (
-          <>
-            <rect x="32" y="26" width="63" height="49" rx="6" />
-            <path d="M99 40h16l15 19v16H99Z" />
-            <path d="M104 45h9l10 13h-19Z" fill="#233250" />
-            <path d="M48 51h28m-9-9 9 9-9 9" fill="none" stroke="white" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M30 74h102" stroke="#27324b" strokeWidth="6" strokeLinecap="round" />
-            {[53, 111].map(x => <circle key={x} cx={x} cy="77" r="8" stroke="#27324b" strokeWidth="6" fill="white" />)}
-          </>
-        ) : (
-          <g transform="rotate(-22 78 50)">
-            <path d="M27 59 19 32h10l14 13h76q12 0 20 11-1 6-19 6H43Z" />
-            <path d="M78 46 55 13h14l37 33M80 56 53 89h16l39-33" />
-            <path d="M80 56 53 89h16l39-33" fill="#162348" opacity=".24" />
-            <path d="M54 52h49" stroke="white" strokeWidth="4" strokeDasharray="4 5" />
-          </g>
-        )}
-      </g>
-    </svg>
-  );
-}
-
 function CourierDemo() {
   const [choice, setChoice] = useState(1);
   const [, name, , , reason] = services[choice];
   return (
     <section id="compare" className="ai-demo" aria-labelledby="ai-compare-title">
-      <span className="ai-label">Try courier allocation</span>
-      <h2 id="ai-compare-title">What matters most for this delivery?</h2>
-      <p>Choose a priority for a <b>500 g</b> parcel from <b>Delhi</b> to <b>Mumbai</b>.</p>
-      <div className="ai-options" role="group" aria-label="Delivery priority">
-        {services.map(([label, service, price, days], i) => (
-          <button key={service} type="button" aria-pressed={choice === i} onClick={() => setChoice(i)}>
-            <span className="ai-priority">{label}</span>
-            <ServiceArt days={days} />
-            <span className="ai-rate"><strong>₹{price}</strong>{service}</span>
-            <span className="ai-eta">{days === 1 ? "Next day" : `In ${days} days`}</span>
-          </button>
+      <div>
+        <span className="ai-label">Courier comparison</span>
+        <h2 id="ai-compare-title">Speed or savings<span>?</span></h2>
+        <p>Choose what matters for this order and see which service ParcelX recommends.</p>
+        <div className="ai-options" role="group" aria-label="Delivery priority">
+          {services.map(([label], i) => (
+            <button key={label} type="button" aria-pressed={choice === i} onClick={() => setChoice(i)}>{label}</button>
+          ))}
+        </div>
+        <div className="ai-verdict" aria-live="polite" aria-atomic="true">
+          <p key={name}><b>Why {name}?</b>{reason}</p>
+        </div>
+      </div>
+      <div className="ai-quotes">
+        <div className="ai-route">
+          Delhi
+          <span aria-hidden="true">
+            <svg key={name} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+              <path d="M4 17H1V5h13v12H8m6-9h5l4 5v4h-2m-4 0h-3" />
+              <circle cx="6" cy="17" r="2" /><circle cx="19" cy="17" r="2" />
+            </svg>
+          </span>
+          Mumbai
+        </div>
+        <div className="ai-row ai-head"><span>500 g parcel</span><span>Delivery</span><span>Rate</span></div>
+        {services.map(([, service, price, days], i) => (
+          <div key={service} className={choice === i ? "ai-row ai-pick" : "ai-row"}>
+            <b>{service}</b>
+            <span>{days === 1 ? "Next day" : `In ${days} days`}</span>
+            <strong>₹{price}</strong>
+          </div>
         ))}
+        <small>Example rates and delivery times. Sign in for current quotes.</small>
       </div>
-      <div className="ai-verdict" aria-live="polite" aria-atomic="true">
-        <p key={name}><b>{name} is your best match.</b> {reason}</p>
-      </div>
-      <small>Sample rates and delivery times. Check your seller account for current quotes.</small>
     </section>
   );
 }
-
 
 function CourierArtwork() {
   const [paused, setPaused] = useState(false);

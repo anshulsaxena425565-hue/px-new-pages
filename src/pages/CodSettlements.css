@@ -3,12 +3,81 @@
   line-height: 1.25;
 }
 
-.cod-tool {
-  background: #f7f8fa;
-  border-radius: 1rem;
+.cod-eyebrow {
+  padding: 6px 13px;
+  background: #fff2e7;
+  border-radius: 30px;
+  color: #a74300;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.cod-tool img {
-  height: clamp(9rem, 15vw, 14rem);
-  object-fit: contain;
+.cod-page .feature-benefit,
+.cod-tool {
+  border: 1px solid #e6e9ef;
+  border-radius: 22px;
+  box-shadow: 0 2px 4px #18243b05, 0 10px 28px -12px #18243b20;
+}
+
+.cod-tool {
+  --tint: #ffe2cc;
+  padding: 10px;
+  background: #fff;
+}
+
+.cod-solutions .row > :nth-child(2) { --panel: #dae9ff; }
+.cod-solutions .row > :nth-child(3) { --panel: #ffe1d6; }
+.cod-solutions .row > :nth-child(4) { --panel: #e5dfff; }
+.cod-solutions .row > :nth-child(5) { --panel: #cff2e9; }
+
+.cod-preview {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  height: clamp(180px, 17vw, 242px);
+  padding: clamp(16px, 1.8vw, 28px);
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 110%, var(--panel, var(--tint)), transparent 85%), #f7f8fb;
+  box-shadow: inset 0 0 0 1px #16284a08;
+}
+
+.cod-solutions .col-md-6 .cod-preview { height: clamp(170px, 21vw, 320px); }
+
+.cod-preview img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 9px;
+  box-shadow: 0 2px 5px #1424470d, 0 12px 24px -9px #14244730;
+}
+
+.cod-caption { padding: 22px clamp(10px, 1.25vw, 22px) 16px; }
+.cod-caption h3 {
+  margin: 0 0 8px;
+  font-size: clamp(19px, 1.45vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  color: #171d31;
+}
+.cod-caption p { color: #586276; font-size: 15px; line-height: 1.55; }
+.cod-page .feature-benefit { background: linear-gradient(155deg, #fff, #f8f9ff); }
+
+@media (max-width: 767px) {
+  .cod-solutions .col-md-6 .cod-preview { height: clamp(140px, 42vw, 260px); }
+  .cod-caption { padding-block: 18px 12px; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cod-tool, .cod-page .feature-benefit {
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .cod-tool:hover, .cod-page .feature-benefit:hover {
+    transform: translateY(-4px);
+    border-color: #ffcfad;
+    box-shadow: 0 4px 10px #17243a07, 0 18px 38px -15px #17243a2b;
+  }
 }

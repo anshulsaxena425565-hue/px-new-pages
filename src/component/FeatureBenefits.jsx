@@ -16,7 +16,7 @@ export default function FeatureBenefits({ heading, benefits }) {
       <div className="row g-4">
         {benefits.map(([icon, title, description]) => (
           <div className="col-sm-6 col-lg-4" key={title}>
-            <div className="feature-benefit h-100 p-4 border d-flex flex-column align-items-center gap-4">
+            <div className="feature-benefit h-100 p-4 d-flex flex-column align-items-center gap-4">
               <svg aria-hidden="true" className="rounded-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
                 <path d={icons[icon]} />
               </svg>

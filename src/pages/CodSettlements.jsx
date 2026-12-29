@@ -65,17 +65,21 @@ export default function CodSettlements() {
           </div>
         </section>
 
-        <section className="section03 col-md-11 mx-auto">
-          <span className="d-inline-block border rounded px-2 py-1 small mb-3">Solutions</span>
+        <section className="cod-solutions col-md-11 mx-auto py-5">
+          <span className="cod-eyebrow d-inline-block mb-3">Solutions</span>
           <h2 className="heading col-lg-8">Domestic shipping tools for COD orders</h2>
           <p className="mb-4">Set up your account, compare rates and manage pickups from one dashboard.</p>
           <div className="row g-4">
             {tools.map(([image, title, text], index) => (
               <div className={index < 2 ? "col-md-6" : "col-md-4"} key={title}>
-                <article className="cod-tool h-100 border p-4">
-                  <img className="w-100 mb-4" src={image} loading="lazy" alt="" />
-                  <h3 className="f-18 fw-600">{title}</h3>
-                  <p className="small text-muted mb-0">{text}</p>
+                <article className="cod-tool h-100">
+                  <div className="cod-preview">
+                    <img src={image} loading="lazy" alt="" />
+                  </div>
+                  <div className="cod-caption">
+                    <h3>{title}</h3>
+                    <p className="mb-0">{text}</p>
+                  </div>
                 </article>
               </div>
             ))}

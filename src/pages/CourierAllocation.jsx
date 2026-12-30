@@ -143,6 +143,56 @@ function CourierDemo() {
   );
 }
 
+function BatchComparison() {
+  const [single, setSingle] = useState(false);
+  const [partner, setPartner] = useState(0);
+  const rows = orders.map(order => {
+    const index = single ? partner : matchCourier(order.quotes, 1)[0];
+    const [price, days] = order.quotes[index];
+    return { ...order, index, price, days };
+  });
+  const total = rows.reduce((sum, row) => sum + row.price, 0);
+  const onTime = rows.filter(row => row.days <= 2).length;
+  const singleCost = orders.reduce((sum, order) => sum + order.quotes[partner][0], 0);
+
+  return (
+    <section className="ai-batch" id="batch" aria-labelledby="batch-title">
+      <div>
+        <span className="ai-label">Batch comparison</span>
+        <h2 id="batch-title">Three orders.<br /><em>One deadline.</em></h2>
+        <p>All three customers need delivery within two days. Compare using one courier for every order with choosing the lowest qualifying rate on each route.</p>
+        <div className="ai-options" role="group" aria-label="Allocation method">
+          <button type="button" aria-pressed={single} onClick={() => setSingle(true)}>One courier</button>
+          <button type="button" aria-pressed={!single} onClick={() => setSingle(false)}>AI allocation</button>
+        </div>
+        <label>Compare against
+          <select value={partner} onChange={e => setPartner(Number(e.target.value))}>
+            {couriers.map((name, i) => <option key={name} value={i}>{name}</option>)}
+          </select>
+        </label>
+      </div>
+      <div className="ai-dispatch" aria-live="polite" aria-atomic="true">
+        <div className="ai-summary">
+          <div>Estimated within 2 days<strong>{onTime} of {rows.length}</strong></div>
+          <div>Total shipping<strong>₹{total}</strong></div>
+        </div>
+        {rows.map(({ from, to, index, price, days, icon }) => (
+          <div className="ai-shipment" key={from + index} data-service={index}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round">
+              <path d={icon} />
+            </svg>
+            <div><b>{from} → {to}</b><small>{couriers[index]}</small></div>
+            <div><b>₹{price}</b><small className={days > 2 ? "ai-late" : ""}>{days > 2 && "Late · "}{days} {days === 1 ? "day" : "days"}</small></div>
+          </div>
+        ))}
+        <p>{single ? `${couriers[partner]} misses the deadline on ${rows.length - onTime} route.` :
+          `₹${singleCost - total} less than using ${couriers[partner]} for all three orders.`}</p>
+        <small>Illustrative rates and transit times.</small>
+      </div>
+    </section>
+  );
+}
+
 function CourierArtwork() {
   const [paused, setPaused] = useState(false);
   return (
@@ -207,6 +257,7 @@ export default function CourierAllocation() {
             ))}
           </div>
         </section>
+        <BatchComparison />
       </div>
       <div className="container-fluid">
         <Faq title={{ highlight: "AI courier allocation", text: "FAQs" }} faqs={faqs} />

@@ -8,7 +8,7 @@ import Blog from "../component/Blog";
 import hero from "../images/cod/hero.jpg";
 import reports from "../images/cod/reports.webp";
 import rates from "../images/cod/rates.webp";
-import ndr from "../images/cod/ndr.svg";
+import ndr from "../images/cod/ndr.webp";
 import kyc from "../images/cod/kyc.webp";
 import tracking from "../images/cod/tracking.webp";
 import "./CodSettlements.css";

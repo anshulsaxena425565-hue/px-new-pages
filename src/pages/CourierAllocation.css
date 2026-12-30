@@ -34,9 +34,9 @@
 .ai-brands .marquee-container { mask-image: linear-gradient(90deg, transparent, black 8% 92%, transparent); }
 .ai-brands img { filter: grayscale(1); transition: filter .25s; }
 .ai-brands img:hover { filter: none; }
-.ai-demo [data-service="Economy"], .ai-demo[data-service="Economy"] { --tone: #00775e; --tint: #dcf9ef; --glow: #50e4ba; }
-.ai-demo [data-service="Standard"], .ai-demo[data-service="Standard"] { --tone: #bd4600; --tint: #ffeddf; --glow: #ff924e; }
-.ai-demo [data-service="Express"], .ai-demo[data-service="Express"] { --tone: #6541cb; --tint: #eee9ff; --glow: #af98ff; }
+.ai-demo [data-service="0"], .ai-demo[data-service="0"] { --tone: #00775e; --tint: #dcf9ef; --glow: #50e4ba; }
+.ai-demo [data-service="1"], .ai-demo[data-service="1"] { --tone: #bd4600; --tint: #ffeddf; --glow: #ff924e; }
+.ai-demo [data-service="2"], .ai-demo[data-service="2"] { --tone: #6541cb; --tint: #eee9ff; --glow: #af98ff; }
 .ai-demo {
   margin: clamp(60px, 8vw, 118px) auto; scroll-margin-top: 110px;
   display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 5%;

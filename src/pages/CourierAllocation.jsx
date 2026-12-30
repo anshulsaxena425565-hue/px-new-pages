@@ -18,31 +18,31 @@ import delivery from "../images/img-box-03.png";
 
 const register = "https://seller.parcelx.in/register";
 const services = [
-  ["Lowest price", "Economy", 48, 4, "Save ₹47", "Pay less than Express if your customer can wait four days."],
-  ["Within 2 days", "Standard", 62, 2, "Save ₹33", "Meet a two-day deadline and save ₹33 compared with Express."],
-  ["Fastest", "Express", 95, 1, "1 day faster", "Get next-day delivery for ₹33 more than Standard."],
+  ["Lowest cost", "Courier A", 48, 4, "Save ₹47", "With four days to deliver, Courier A has the lowest rate. It costs ₹47 less than Courier C."],
+  ["Within 2 days", "Courier B", 62, 2, "Save ₹33", "Courier A takes too long. Courier B meets the two-day deadline for ₹33 less than Courier C."],
+  ["Fastest", "Courier C", 95, 1, "1 day faster", "Only Courier C offers next-day delivery. It costs ₹33 more than Courier B."],
 ];
 
 const tools = [
-  ["Courier partners", "Check which couriers serve both your pickup and delivery PIN codes.", "/courier-partners"],
-  ["Store integrations", "Connect your online stores to manage orders in one ParcelX dashboard.", "/channel-integration"],
-  ["Branded tracking", "Let customers track their parcels on your store’s branded tracking page.", "/custom-tracking"],
-  ["COD settlements", "See when you’ll receive payments for cash on delivery (COD) orders.", "/cod-settlements"],
+  ["PIN code coverage", "A courier needs to collect from your pickup location and deliver to your customer’s PIN code.", "/courier-partners"],
+  ["Parcel size and weight", "A bulky box can cost more to ship than a compact one of the same weight. Check its volumetric weight before comparing rates.", "/volumetric"],
+  ["Delivery speed", "If your customer needs the order tomorrow, narrow the choice to couriers offering next-day delivery on that route.", "/pacex"],
+  ["Shipping cost", "When two couriers meet the deadline, the lower rate can save you money on each order.", "#compare"],
 ];
 
 const guides = [
-  [shipping, "Courier rates", "Compare shipping costs for a 500 g parcel", "#compare"],
-  [boxes, "Parcel weight", "Calculate volumetric weight from box dimensions", "/volumetric"],
-  [packing, "Freight", "Compare full and part truckload shipping", "/ftl-ptl"],
-  [delivery, "PaceX", "Explore same-day and next-day delivery", "/pacex"],
+  [shipping, "Courier network", "Explore the courier partners available through ParcelX", "/courier-partners"],
+  [boxes, "Sample allocation", "See why a two-day deadline changes the recommendation", "#compare"],
+  [packing, "Parcel dimensions", "Calculate the volumetric weight of your shipment", "/volumetric"],
+  [delivery, "Urgent orders", "Check same-day and next-day options with PaceX", "/pacex"],
 ];
 
 const faqs = [
-  { question: "How does AI courier allocation work?", answer: "ParcelX checks which couriers serve your pickup and delivery PIN codes. It then compares their rates and estimated delivery times to recommend a service for your order." },
-  { question: "What do I need to compare shipping rates?", answer: "Enter the pickup and delivery PIN codes, the packed parcel’s weight and its length, width and height. Measure the outside of the box and include the packaging when you weigh it." },
-  { question: "How can I keep costs down on urgent orders?", answer: "Compare only the services expected to meet your deadline. In the example above, choosing Standard over Express saves ₹33 if your customer can wait two days." },
-  { question: "Why do rates vary for parcels that weigh the same?", answer: "Rates depend on the route, courier and delivery speed. Box size can also affect the price. A large, light parcel may cost more because couriers can charge for the space it takes up, known as volumetric weight." },
-  { question: "Are the rates in the comparison available for my order?", answer: "The example uses a 500 g parcel travelling from Delhi to Mumbai. Sign in to ParcelX and enter your shipment details to see the services, rates and delivery estimates for your order." },
+  { question: "How does ParcelX AI Courier Allocation work?", answer: "ParcelX checks which courier partners serve your pickup and delivery PIN codes. It compares available rates and estimated delivery times to recommend a courier for that shipment." },
+  { question: "Can I choose the courier myself?", answer: "Yes. You can select an available courier partner in ParcelX or use AI Courier Allocation to help you decide. For example, you might choose a faster service for an urgent order." },
+  { question: "Will ParcelX always recommend the cheapest courier?", answer: "The lowest rate may come with a longer delivery time. In the example above, Courier A costs ₹48 but takes four days. For a two-day deadline, Courier B is the lowest-priced option at ₹62." },
+  { question: "Why might two orders have different courier recommendations?", answer: "A courier that serves one PIN code may not cover another. Even on the same route, a parcel’s weight and dimensions can change the rates, and an earlier deadline can rule out a slower service." },
+  { question: "What details do I need to get a courier recommendation?", answer: "Have both PIN codes, the packed weight and the parcel’s length, width and height ready. Enter these details when you create a shipment in ParcelX to see the options for your order." },
 ];
 
 const serviceIcons = [
@@ -51,16 +51,20 @@ const serviceIcons = [
   "M14 2 4 14h7l-1 8 10-12h-7Z",
 ];
 
+function AllocationLink({ path, children }) {
+  return path === "#compare" ? <a href={path}>{children}</a> : <Link to={path}>{children}</Link>;
+}
+
 function CourierDemo() {
   const [choice, setChoice] = useState(1);
   const [, name, , , benefit, reason] = services[choice];
   return (
-    <section id="compare" className="ai-demo" data-service={name} aria-labelledby="ai-compare-title">
+    <section id="compare" className="ai-demo" data-service={choice} aria-labelledby="ai-compare-title">
       <div>
-        <span className="ai-label">Sample shipment</span>
-        <h2 id="ai-compare-title">Speed or <span>savings?</span></h2>
-        <p>You’re shipping a 500 g parcel from Delhi to Mumbai. Choose a priority to see which service fits.</p>
-        <div className="ai-options" role="group" aria-label="Delivery priority">
+        <span className="ai-label">AI allocation example</span>
+        <h2 id="ai-compare-title">Which courier <span>fits?</span></h2>
+        <p>Three couriers can deliver this 500 g parcel. Change your priority to see which courier ParcelX would recommend and why.</p>
+        <div className="ai-options" role="group" aria-label="Courier selection priority">
           {services.map(([label], i) => (
             <button key={label} type="button" aria-pressed={choice === i} onClick={() => setChoice(i)}>{label}</button>
           ))}
@@ -80,20 +84,20 @@ function CourierDemo() {
           </span>
           Mumbai
         </div>
-        <div className="ai-row ai-head"><span>Service</span><span>Delivery</span><span>Rate</span></div>
+        <div className="ai-row ai-head"><span>Courier</span><span>Est. time</span><span>Rate</span></div>
         {services.map(([, service, price, days], i) => (
-          <div key={service} data-service={service} className={choice === i ? "ai-row ai-pick" : "ai-row"}>
+          <div key={service} data-service={i} className={choice === i ? "ai-row ai-pick" : "ai-row"}>
             <b>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d={serviceIcons[i]} />
               </svg>
               {service}
             </b>
-            <span>{days === 1 ? "Next day" : `In ${days} days`}</span>
+            <span>{days === 1 ? "Next day" : `${days} days`}</span>
             <strong>₹{price}</strong>
           </div>
         ))}
-        <small>These rates and delivery times are examples. Actual quotes depend on your shipment.</small>
+        <small>This demo uses sample couriers, rates and delivery estimates.</small>
       </div>
     </section>
   );
@@ -106,7 +110,7 @@ function CourierArtwork() {
       <picture>
         <source media="(prefers-reduced-motion: reduce)" srcSet={hero} />
         {!paused && <source type="image/webp" srcSet={animatedWebp} />}
-        <img src={paused ? hero : animatedHero} width="960" height="640" alt="ParcelX matching parcels with courier partners" />
+        <img src={paused ? hero : animatedHero} width="960" height="640" alt="ParcelX AI matching individual orders with courier partners" />
       </picture>
       <button className="ai-motion" type="button" aria-label={paused ? "Play parcel animation" : "Pause parcel animation"}
         onClick={() => setPaused(value => !value)}>
@@ -114,7 +118,7 @@ function CourierArtwork() {
           <path d={paused ? "M4 2v12l10-6z" : "M3 2h4v12H3zm6 0h4v12H9z"} />
         </svg>
       </button>
-      <span aria-hidden="true">✓ PIN codes checked</span><span aria-hidden="true">₹ Rates compared</span>
+      <span aria-hidden="true">✓ Route covered</span><span aria-hidden="true">₹ Rates compared</span>
     </div>
   );
 }
@@ -123,18 +127,18 @@ export default function CourierAllocation() {
   return (
     <main className="allocation">
       <Helmet>
-        <title>AI Courier Allocation | Compare Shipping Rates with ParcelX</title>
-        <meta name="description" content="Compare courier rates, PIN code coverage and estimated delivery times with ParcelX. See how AI courier allocation helps you choose a service for each order." />
+        <title>AI Courier Allocation for Online Sellers | ParcelX</title>
+        <meta name="description" content="See how ParcelX AI Courier Allocation matches each order with a courier based on PIN code coverage, shipping rates and estimated delivery times." />
       </Helmet>
       <div className="ai-wrap">
         <section className="ai-hero row g-0 align-items-center">
           <div className="col-lg-6">
             <span className="ai-label">AI Courier Allocation</span>
-            <h1>Find the right <br />courier for <em>every order.</em></h1>
-            <p>ParcelX compares rates and delivery times for your route to recommend a courier that fits your budget and delivery deadline.</p>
+            <h1>Match each order <br />with the <em>right courier.</em></h1>
+            <p>ParcelX AI checks which couriers serve both PIN codes, then compares rates and delivery times to recommend a courier for each shipment.</p>
             <div className="d-flex flex-wrap gap-3 align-items-center">
-              <SecondaryBtn text="Create an account" href={register} />
-              <a className="ai-try" href="#compare">Compare sample rates <span aria-hidden="true">↓</span></a>
+              <SecondaryBtn text="Sign up for ParcelX" href={register} />
+              <a className="ai-try" href="#compare">Try the allocation demo <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <CourierArtwork />
@@ -145,21 +149,21 @@ export default function CourierAllocation() {
         </section>
         <CourierDemo />
         <section className="ai-cta text-center">
-          <h2>What will your next shipment cost?</h2>
-          <p>Create a ParcelX account, then enter your pickup and delivery PIN codes, parcel weight and dimensions to see your rates.</p>
+          <h2>Which courier fits your next order?</h2>
+          <p>Create a shipment in ParcelX. Use AI Courier Allocation to get a recommendation or choose a courier yourself.</p>
           <PrimaryBtn text="Sign up for ParcelX" href={register} />
         </section>
 
         <section className="ai-tools">
-          <h2>From order to <em>delivery</em></h2>
-          <p>Manage orders, send tracking updates and check COD payouts in ParcelX.</p>
+          <h2>How ParcelX <em>matches couriers</em></h2>
+          <p>The same courier may be a good fit for one order and too slow or too expensive for another.</p>
           <div className="ai-grid">
             {tools.map(([title, description, path]) => (
-              <Link to={path} key={path}>
+              <AllocationLink path={path} key={path}>
                 <span aria-hidden="true">↗</span>
                 <p>{description}</p>
                 <h3>{title}</h3>
-              </Link>
+              </AllocationLink>
             ))}
           </div>
         </section>
@@ -169,11 +173,11 @@ export default function CourierAllocation() {
       </div>
       <MainTestimonial />
       <section className="ai-wrap ai-insights">
-        <h2>Explore <em>shipping options</em></h2>
+        <h2>Before you <em>choose a courier</em></h2>
         <div>
-          {guides.map(([image, topic, title, path], i) => {
+          {guides.map(([image, topic, title, path]) => {
             const content = <><img src={image} loading="lazy" alt="" /><div><small>{topic}</small><h3>{title}</h3></div></>;
-            return i === 0 ? <a key={path} href={path}>{content}</a> : <Link key={path} to={path}>{content}</Link>;
+            return <AllocationLink key={path} path={path}>{content}</AllocationLink>;
           })}
         </div>
       </section>

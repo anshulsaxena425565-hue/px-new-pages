@@ -1,6 +1,8 @@
 .hero-dashboard { width: min(100%, 1168px); min-width: 0; }
 .dashboard-preview {
   position: relative;
+  width: 90%;
+  margin-left: auto;
   isolation: isolate;
   container-type: inline-size;
   background: white;
@@ -10,8 +12,41 @@
 .dashboard-preview img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
   border-radius: inherit;
+}
+.dashboard-proof {
+  position: absolute;
+  right: 84.5%;
+  top: 36%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+  width: 26%;
+  padding: 2cqw 0;
+  border-radius: 1.6cqw;
+  background: #000;
+  color: white;
+  box-shadow: 0 12px 28px #14141426;
+  font-size: 1.7cqw;
+  line-height: 1.25;
+  pointer-events: none;
+}
+.dashboard-proof strong { color: var(--color-primary); font-size: 3.5cqw; letter-spacing: -.05em; }
+@media (max-width: 767px) {
+  .dashboard-preview { width: 100%; margin-bottom: max(38px, 10%); }
+  .dashboard-proof {
+    top: 99%;
+    right: 4%;
+    font-size: clamp(10px, 2.7cqw, 14px);
+    width: auto;
+    padding: 1.5cqw 3cqw;
+    border-radius: 2cqw;
+  }
+  .dashboard-proof strong { font-size: clamp(18px, 5cqw, 26px); }
 }
 .dashboard-panel {
   position: absolute;
@@ -37,6 +72,7 @@
 .dashboard-panel:active { z-index: 2; }
 .dashboard-panel:active::before { box-shadow: 0 0 0 1px #ff6600, 0 6px 14px #33170730; }
 @media (prefers-reduced-motion: no-preference) {
+  .dashboard-proof { animation: px-panel-in .55s .85s backwards, px-proof-float 3.6s 1.4s ease-in-out infinite; }
   .dashboard-preview { animation: px-board-in .72s cubic-bezier(.2,.8,.2,1) backwards; }
   .dashboard-panel::before {
     animation: px-panel-in .46s var(--delay) cubic-bezier(.2,.8,.2,1) backwards;
@@ -53,3 +89,4 @@
 }
 @keyframes px-panel-in { from { opacity: 0; transform: translateY(.8cqw); } }
 @keyframes px-chart-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes px-proof-float { 50% { transform: translateY(-.55cqw); } }

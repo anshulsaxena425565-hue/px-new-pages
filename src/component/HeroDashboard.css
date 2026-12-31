@@ -1,85 +1,55 @@
 .hero-dashboard { width: min(100%, 1168px); min-width: 0; }
 .dashboard-preview {
-  --lens-x: 65%;
-  --lens-y: 62%;
   position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  background: white;
+  border-radius: clamp(8px, 1.4vw, 22px);
+  box-shadow: 0 0 0 1px #1818180d, 0 20px 58px -18px #17171742;
+}
+.dashboard-preview img {
   display: block;
   width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  border-radius: 16px;
-  cursor: zoom-in;
+  height: auto;
+  border-radius: inherit;
 }
-.dashboard-preview img { display: block; width: 100%; height: auto; }
-.dashboard-preview:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
-.dashboard-zoom {
+.dashboard-panel {
   position: absolute;
-  right: 1%;
-  bottom: 4%;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  background: #181818;
-  box-shadow: 0 4px 16px #0002;
-  color: white;
-  border-radius: 50%;
+  border-radius: 1cqw;
+  background-color: white;
 }
-.dashboard-preview:is(:hover,:focus-visible) .dashboard-zoom { background: var(--color-primary); color: #111; }
-.dashboard-preview[aria-pressed=true] { cursor: zoom-out; }
-.dashboard-preview[aria-pressed=true] .dashboard-lens {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: white url("../images/gif/home-gif.png") var(--lens-x) var(--lens-y) / 180% auto no-repeat;
-  clip-path: circle(clamp(74px, 10vw, 128px) at var(--lens-x) var(--lens-y));
-}
-.dashboard-lens::after {
+.dashboard-panel::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle clamp(74px, 10vw, 128px) at var(--lens-x) var(--lens-y),
-    transparent 88%, #14141412 97%, #ff6600 98%);
+  border-radius: inherit;
+  background: white url("../images/home-dashboard.webp") no-repeat;
+  background-size: inherit;
+  background-position: inherit;
+  pointer-events: none;
 }
-.dashboard-preview[aria-pressed=false] .dashboard-lens { display: none; }
-@media (max-width: 575.98px) {
-  .dashboard-preview[aria-pressed=true] .dashboard-lens {
-    background-image: url("../images/r-home.svg");
-    background-size: 240% auto;
+@media (hover: hover) and (pointer: fine) {
+  .dashboard-panel:hover { z-index: 2; }
+  .dashboard-panel:hover::before {
+    box-shadow: 0 0 0 1px #ff660085, 0 12px 24px -6px #33170736, 0 4px 8px #24170712;
   }
-  .dashboard-preview { --lens-y: 51%; }
-  .dashboard-zoom { right: -10px; bottom: -12px; }
 }
+.dashboard-panel:active { z-index: 2; }
+.dashboard-panel:active::before { box-shadow: 0 0 0 1px #ff6600, 0 6px 14px #33170730; }
 @media (prefers-reduced-motion: no-preference) {
-  .dashboard-preview[data-ready=true] { animation: px-board-in .8s cubic-bezier(.2,.8,.2,1) backwards; }
-  .dashboard-zoom { transition: background .2s, color .2s, transform .2s; }
-  .dashboard-preview:hover .dashboard-zoom { transform: translateY(-3px); }
-  .dashboard-preview[data-ready=false] :is(.dashboard-metrics,.dashboard-chart,.dashboard-donut) { display: none; }
-  .dashboard-metrics, .dashboard-chart, .dashboard-donut {
-    position: absolute;
-    pointer-events: none;
-    background: #f7f7f7;
-    animation: px-board-reveal 1s .55s cubic-bezier(.3,.7,.3,1) both;
+  .dashboard-preview { animation: px-board-in .72s cubic-bezier(.2,.8,.2,1) backwards; }
+  .dashboard-panel::before {
+    animation: px-panel-in .46s var(--delay) cubic-bezier(.2,.8,.2,1) backwards;
+    transition: transform .32s cubic-bezier(.2,.85,.3,1.3), box-shadow .25s;
   }
-  .dashboard-metrics {
-    inset: 24% 4% 56% 25%;
-    background: white;
-    clip-path: polygon(0 0,100% 0,100% 100%,3% 100%,3% 36%,0 36%);
-    animation: px-board-fade .58s .2s both;
+  .dashboard-panel:nth-child(15)::before { animation: px-chart-in .8s .52s ease-out backwards; }
+  @media (hover: hover) and (pointer: fine) {
+    .dashboard-panel:hover::before { transform: translateY(-1cqw); }
   }
-  .dashboard-chart { inset: 46% 5% 20% 46%; }
-  .dashboard-donut { inset: 52% 61% 26% 28%; border-radius: 50%; animation: px-board-ring .7s .4s both; }
-  .dashboard-preview[aria-pressed=true] :is(.dashboard-chart,.dashboard-metrics,.dashboard-donut) { visibility: hidden; }
-  @media (max-width: 575.98px) {
-    .dashboard-metrics { inset: 15% 1% 68% 16%; clip-path: none; }
-    .dashboard-chart { inset: 39% 3% 39% 40%; }
-    .dashboard-donut { inset: 38% 67% 43% 20%; }
-  }
+  .dashboard-panel:active::before { transform: translateY(-.65cqw); }
 }
 @keyframes px-board-in {
   from { opacity: 0; transform: perspective(1100px) translateY(26px) rotateX(6deg) scale(.96); }
 }
-@keyframes px-board-fade { to { opacity: 0; } }
-@keyframes px-board-reveal { from { clip-path: inset(0); } to { clip-path: inset(0 0 0 100%); } }
-@keyframes px-board-ring { from { transform: scale(1); } to { transform: scale(0); } }
+@keyframes px-panel-in { from { opacity: 0; transform: translateY(.8cqw); } }
+@keyframes px-chart-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

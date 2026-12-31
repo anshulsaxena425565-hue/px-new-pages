@@ -1,58 +1,34 @@
-import React, { useState } from "react";
-import desktop from "../images/gif/home-gif.png";
-import mobile from "../images/r-home.svg";
+import React from "react";
+import dashboard from "../images/home-dashboard.webp";
 import "./HeroDashboard.css";
 
-function dashboardPoint(event) {
-  const frame = event.currentTarget;
-  const rect = frame.getBoundingClientRect();
-  const x = (event.clientX - rect.left) / rect.width;
-  const y = (event.clientY - rect.top) / rect.height;
-  frame.style.setProperty("--lens-x", `${100 * x}%`);
-  frame.style.setProperty("--lens-y", `${100 * y}%`);
-}
+const width = 1924;
+const height = 1384;
+
+// Panel bounds in the original dashboard, in pixels. Reuse the same asset at every size.
+const panels = [
+  ...[324, 497, 670, 843, 1016, 1189, 1378, 1551, 1724].map(x => [x, 218, 165, 177]),
+  ...[315, 848, 1381].map(x => [x, 430, 508, 110]),
+  [312, 564, 386, 400], [706, 564, 1181, 400],
+  [312, 974, 386, 401], [708, 974, 387, 401], [1104, 974, 783, 401],
+];
 
 function HeroDashboard() {
-  const [ready, setReady] = useState(false);
-  const [zoom, setZoom] = useState(false);
-
-  function toggleZoom(event) {
-    if (event.detail && !event.target.closest(".dashboard-zoom")) dashboardPoint(event);
-    else {
-      event.currentTarget.style.removeProperty("--lens-x");
-      event.currentTarget.style.removeProperty("--lens-y");
-    }
-    setZoom(value => !value);
-  }
-
   return (
     <div className="top-img hero-dashboard">
-      <button type="button" className="dashboard-preview" data-ready={ready}
-        aria-label="Magnify ParcelX shipping dashboard preview"
-        aria-pressed={zoom}
-        onClick={toggleZoom}
-        onPointerMove={event => {
-          if (zoom && event.pointerType === "mouse" && !event.target.closest(".dashboard-zoom")) dashboardPoint(event);
-        }}
-        onKeyDown={event => { if (event.key === "Escape") setZoom(false); }}
-        onBlur={() => setZoom(false)}>
-        <picture>
-          <source media="(max-width: 575.98px)" srcSet={mobile} width="987" height="631" />
-          <img src={desktop} width="1168" height="530" fetchPriority="high" onLoad={() => setReady(true)}
-            alt="ParcelX dashboard showing order totals, delivery status and shipment trends" />
-        </picture>
-        <span className="dashboard-metrics" aria-hidden="true" />
-        <span className="dashboard-chart" aria-hidden="true" />
-        <span className="dashboard-donut" aria-hidden="true" />
-        <span className="dashboard-lens" aria-hidden="true" />
-        <span className="dashboard-zoom" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            <circle cx="10" cy="10" r="7" />
-            <path d="m15 15 6 6M7 10h6" />
-            {!zoom && <path d="M10 7v6" />}
-          </svg>
-        </span>
-      </button>
+      <div className="dashboard-preview">
+        <img src={dashboard} width={width} height={height} fetchPriority="high"
+          alt="ParcelX dashboard with shipment totals, COD payouts, delivery trends and non-delivery reports" />
+        {panels.map(([x, y, w, h], index) => (
+          <span key={index} className="dashboard-panel" aria-hidden="true" style={{
+            left: `${100 * x / width}%`, top: `${100 * y / height}%`,
+            width: `${100 * w / width}%`, height: `${100 * h / height}%`,
+            backgroundSize: `${100 * width / w}% ${100 * height / h}%`,
+            backgroundPosition: `${100 * x / (width - w)}% ${100 * y / (height - h)}%`,
+            "--delay": `${140 + index * 38}ms`,
+          }} />
+        ))}
+      </div>
     </div>
   );
 }

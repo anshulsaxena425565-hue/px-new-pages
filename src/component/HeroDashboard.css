@@ -186,3 +186,18 @@
 @media (prefers-reduced-motion: reduce) {
   .dashboard-count-chart:not(:hover)::after { opacity: 0; }
 }
+
+/* Real animated SVG charts replace the static chart crops. */
+.dashboard-count-chart::before, .dashboard-status-chart::before,
+.dashboard-count-chart::after, .dashboard-status-chart::after { display: none; }
+.px-live-chart { display: block; width: 100%; height: 100%; position: relative; border-radius: inherit; background: #f7f8fa; }
+.dashboard-count-chart, .dashboard-status-chart { background: #f7f8fa; }
+@media (hover: hover) and (pointer: fine) {
+  .dashboard-count-chart:hover, .dashboard-status-chart:hover { z-index: 3; box-shadow: 0 18px 35px -10px #17171740; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard-count-chart, .dashboard-status-chart { transition: transform .35s ease, box-shadow .35s ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .dashboard-count-chart:hover, .dashboard-status-chart:hover { transform: translateY(-.7cqw); }
+  }
+}

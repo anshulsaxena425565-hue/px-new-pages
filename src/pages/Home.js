@@ -425,21 +425,21 @@ export default function Home() {
                             <h2 className="sub-heading">No Monthly Charges</h2>
                             <p>Tired of subscriptions? We hear you. ParcelX only charges you for your shipping. No extra charges or subscription required.</p>
                         </div>
-                        <div className="px-feature-art"><img src={features} alt className="img-fluid" /><span className="px-feature-demo px-demo-saving" aria-hidden="true"><small>Monthly subscription</small><strong>₹0</strong><i>Pay only when you ship</i></span></div>
+                        <img src={features} alt className="img-fluid" />
                     </div>
                     <div className="features-main-card second-card flex-card">
                         <div className="">
                             <h2 className="sub-heading">Multi Channel Integration</h2>
                             <p>Sync all your channels & marketplaces and put them on a single dashboard to have all the data at a single spot.</p>
                         </div>
-                        <div className="px-feature-art"><img src={features01} height="212" alt="" /><span className="px-feature-demo px-demo-sync" aria-hidden="true"><span className="px-sync-nodes"><i/><i/><i/></span><span className="px-sync-line"/><strong>Orders synced ✓</strong></span></div>
+                        <img src={features01} height="212" alt="" />
                     </div>
                     <div className="features-main-card second-card flex-card">
                         <div className="">
                             <h2 className="sub-heading">Early COD Remittance</h2>
                             <p>We know how important money is. With timely COD remittance, you don’t have to wait for your money </p>
                         </div>
-                        <div className="px-feature-art"><img src={features02} height="212" className="mt-4" alt="" /><span className="px-feature-demo px-demo-cod" aria-hidden="true"><small>COD remittance</small><span className="px-demo-progress"><i/></span><strong>Payment received ✓</strong></span></div>
+                        <img src={features02} height="212" className="mt-4" alt="" />
                     </div>
                 </div>
                 <div className="features-boxs">
@@ -448,12 +448,12 @@ export default function Home() {
                             <h2 className="sub-heading">Dedicated Manager</h2>
                             <p>We care about you. We give you your personal account manager to solve all your problems or queries, anytime.</p>
                         </div>
-                        <div className="px-feature-art"><img src={features03} className="img-fluid mb--50" alt="" /><span className="px-feature-demo px-demo-chat" aria-hidden="true"><span>Need help with a shipment?</span><strong>I'm here to help!</strong></span></div>
+                        <img src={features03} className="img-fluid mb--50" alt="" />
                     </div>
                     <div className="features-main-card mb-0">
                         <h2 className="sub-heading">Actionable Insights & Your Own Tracking Page</h2>
                         <p>AI analyzes user behavior, traffic, and conversions to personalize marketing and optimize your website.</p>
-                        <div className="px-feature-art"><img src={features04} className="img-fluid mb--32" alt="" /><span className="px-feature-demo px-demo-insights" aria-hidden="true"><small>Shipment activity</small><svg viewBox="0 0 120 36"><path d="M2 30 L22 24 L40 28 L58 12 L78 19 L98 7 L118 3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" pathLength="100"/></svg><strong>Tracking updated ✓</strong></span></div>
+                        <img src={features04} className="img-fluid mb--32" alt="" />
                     </div>
                 </div>
             </div>

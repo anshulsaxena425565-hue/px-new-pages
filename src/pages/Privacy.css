@@ -19,7 +19,7 @@
 }
 .policy-hero img { width: min(36%, 340px); height: auto; object-fit: contain; }
 .policy-hero span { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
-.policy-hero h1 { font-size: clamp(40px,5vw,72px); letter-spacing: -.055em; font-weight: 600; margin: 12px 0; }
+.policy-hero h1 { text-wrap: balance; overflow-wrap: anywhere; font-size: clamp(34px,5vw,72px); letter-spacing: -.055em; font-weight: 600; margin: 12px 0; }
 .policy-hero em { font-style: normal; }
 .policy-hero em::after { content: ""; display: inline-block; width: .14em; height: .14em; margin-left: .05em; border-radius: 50%; background: var(--color-primary); }
 .policy-hero span::before { content: ""; display: inline-block; width: 28px; height: 3px; margin-right: 10px; vertical-align: middle; background: var(--color-primary); }

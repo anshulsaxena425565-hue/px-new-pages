@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet'
 import './Privacy.css'
 
 export default function LegalPage({ sections, title, art, summary, jump, label }) {
-  const [active, setActive] = useState('introduction')
+  const [active, setActive] = useState(sections[0].id)
   const article = useRef(null)
   const menu = useRef(null)
 
@@ -12,7 +12,7 @@ export default function LegalPage({ sections, title, art, summary, jump, label }
     const update = () => {
       const current = entries.find(entry => entry.getBoundingClientRect().top <= 185)
       const atEnd = article.current.getBoundingClientRect().bottom <= window.innerHeight
-      setActive(atEnd ? 'contact' : current?.id || 'introduction')
+      setActive(atEnd ? entries[0].id : current?.id || sections[0].id)
     }
     const frame = requestAnimationFrame(() => {
       entries.find(entry => '#' + entry.id === window.location.hash)?.scrollIntoView()

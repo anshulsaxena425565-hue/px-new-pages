@@ -28,6 +28,10 @@ function HeroDashboard() {
             "--delay": `${140 + index * 38}ms`,
           }} />
         ))}
+        <div className="dashboard-activity" aria-hidden="true">
+          <span className="dashboard-activity-icon">✓</span>
+          <span><strong>Shipping simplified</strong><small>Track · Manage · Deliver</small></span>
+        </div>
         <div className="dashboard-proof">
           <strong>50K+</strong>
           <span>Businesses use<br />our Superpower</span>

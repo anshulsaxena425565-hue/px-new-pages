@@ -90,3 +90,41 @@
 @keyframes px-panel-in { from { opacity: 0; transform: translateY(.8cqw); } }
 @keyframes px-chart-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes px-proof-float { 50% { transform: translateY(-.55cqw); } }
+
+/* Hero-only depth and lighting. Preserve the original dashboard crop. */
+.dashboard-preview { overflow: visible; }
+.dashboard-preview::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; z-index: 1;
+  background: radial-gradient(ellipse at 65% 0%, #ff781514, transparent 65%);
+}
+.dashboard-proof { z-index: 4; pointer-events: auto; overflow: hidden; }
+.dashboard-proof::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 80% 0%, #ff660044, transparent 75%);
+  opacity: 0; transition: opacity .3s ease;
+}
+.dashboard-proof:hover::after { opacity: 1; }
+.dashboard-proof strong { position: relative; z-index: 1; }
+.dashboard-panel { transition: background-color .25s; }
+@media (hover: hover) and (pointer: fine) {
+  .dashboard-panel:hover { background-color: transparent; z-index: 3; }
+  .dashboard-panel:hover::before {
+    box-shadow: 0 0 0 1px #ff6600a0, 0 22px 42px -10px #33201550, 0 6px 12px #ff66001a;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard-preview { animation: px-board-in .95s cubic-bezier(.16,1,.3,1) backwards; }
+  .dashboard-panel::before {
+    transition: transform .4s cubic-bezier(.18,.9,.25,1.2), box-shadow .3s;
+  }
+  .dashboard-panel:nth-child(15)::before { animation: px-chart-in 1.15s .65s ease-out backwards; }
+  .dashboard-proof { animation: px-panel-in .7s 1s backwards, px-proof-float 4.8s 1.7s ease-in-out infinite; }
+  .dashboard-proof:hover { animation-play-state: running, paused; }
+  @media (hover: hover) and (pointer: fine) {
+    .dashboard-panel:hover::before { transform: translateY(-1.35cqw); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-panel, .dashboard-proof::after { transition: none; }
+}

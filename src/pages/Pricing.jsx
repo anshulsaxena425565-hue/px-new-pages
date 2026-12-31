@@ -32,7 +32,7 @@ function Plan({ plan, business }) {
       <div className="plan-intro">
         <div className="plan-heading">
           <div>
-            {featured && <span className="plan-badge">Popular</span>}
+            {featured && <span className="plan-badge">★ Popular</span>}
             <h2>{plan.name}</h2>
           </div>
           <span className={`plan-art ${plan.icon}`} aria-hidden="true" />
@@ -57,6 +57,56 @@ function Plan({ plan, business }) {
   );
 }
 
+const comparison = [
+  ["Store integrations", "channels"],
+  ["Label customisation", "labels"],
+  ["Support", "support"],
+];
+
+function PlanComparison({ business }) {
+  const [volume, setVolume] = useState(250);
+  const format = rate => "₹" + (volume * rate).toLocaleString("en-IN");
+  const unit = business ? "1 kg" : "500 g";
+  const [lite, pro] = plans;
+
+  return (
+    <section className="plan-compare" id="compare-plans" aria-labelledby="compare-title">
+      <div className="plan-calculator">
+        <div>
+          <h2 id="compare-title">What would you pay?</h2>
+          <p>Estimate monthly shipping for {unit} parcels.</p>
+          <label htmlFor="parcel-count">Parcels per month <output htmlFor="parcel-count">{volume.toLocaleString("en-IN")}</output></label>
+          <input id="parcel-count" type="range" min="1" max="2000" value={volume}
+            onChange={event => setVolume(event.target.valueAsNumber)} />
+          <div className="volume-scale" aria-hidden="true"><span>1</span><span>2,000</span></div>
+        </div>
+        <div className="plan-totals" aria-live="polite">
+          {!business && <div>Lite <strong>{format(lite.rate)}</strong></div>}
+          <div>Professional <strong>{format(business ? pro.businessRate : pro.rate)}</strong></div>
+          <p>{business ? `Based on ₹${pro.businessRate} per kg` :
+            `${format(lite.rate - pro.rate)} less with Professional at these rates`}</p>
+        </div>
+      </div>
+      <small>Illustration only. Each parcel uses the listed {unit} rate. Actual shipping charges may vary.{!business && " Enterprise rates are custom."}</small>
+      {!business && (
+        <details>
+          <summary>Compare plan features</summary>
+          <div className="plan-matrix">
+            <div>{plans.map(plan => <b key={plan.name}>{plan.name}</b>)}</div>
+            {comparison.map(([label, field]) => (
+              <div key={field}>
+                <strong>{label}</strong>
+                {plans.map(plan => <span key={plan.name}>{plan[field]}</span>)}
+              </div>
+            ))}
+          </div>
+          <p>All three plans include domestic shipping and automatic order sync.</p>
+        </details>
+      )}
+    </section>
+  );
+}
+
 export default function Pricing() {
   const [business, setBusiness] = useState(() => {
     try { return localStorage.getItem("pricingType") === "yearly"; }
@@ -74,18 +124,20 @@ export default function Pricing() {
     <main className="px-pricing">
       <Helmet><title>Shipping Plans &amp; Pricing | ParcelX</title></Helmet>
       <section className="plan-hero">
-        <h1>Shipping plans that <em>fit your business.</em></h1>
-        <p>Compare shipping rates, store integrations and support for the way you sell.</p>
+        <h1>Your shipping. <em>Your plan.</em></h1>
+        <p>Choose how you ship, then compare rates and support.</p>
         <div className="plan-switch" data-business={business} role="group" aria-label="Shipping type">
           <button type="button" aria-pressed={!business} onClick={() => choose(false)}>B2C <span>To customers</span></button>
           <button type="button" aria-pressed={business} onClick={() => choose(true)}>B2B <span>To businesses</span></button>
         </div>
+        <a className="plan-skip" href="#compare-plans">Estimate monthly shipping ↓</a>
       </section>
       <section className="plan-list" aria-label="Shipping plans" aria-live="polite">
         {plans.filter(plan => !business || plan.businessRate).map(plan =>
           <Plan key={plan.name + business} plan={plan} business={business} />
         )}
       </section>
+      <PlanComparison business={business} />
       <div className="plan-help">
         <div>
           <h2>Need help choosing a plan?</h2>

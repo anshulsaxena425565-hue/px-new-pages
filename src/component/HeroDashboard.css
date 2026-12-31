@@ -109,3 +109,24 @@
     .dashboard-proof:hover { translate: 0 -5px; animation-play-state: running, paused; }
   }
 }
+
+/* Home only: remove legacy negative overlap and orange background artwork. */
+.section01:has(+ .section-top-img .hero-dashboard) {
+  background-image: none;
+  padding-bottom: 0;
+}
+.section01:has(+ .section-top-img .hero-dashboard) .main-section .mb-5 {
+  margin-bottom: 0 !important;
+}
+.section-top-img:has(.hero-dashboard) { padding-top: 32px; }
+.section-top-img .top-img.hero-dashboard { margin-top: 0; }
+.section-top-img:has(.hero-dashboard) .orenge-box-section {
+  background-image: none;
+  background-color: #f7f7f8;
+}
+@media (max-width: 767px) {
+  .section-top-img:has(.hero-dashboard) { padding-top: 24px; }
+  .section-top-img .top-img.hero-dashboard { padding-inline: 0; }
+  .section-top-img:has(.hero-dashboard) .orenge-box-section { margin-top: 0; }
+  .section-top-img:has(.hero-dashboard) .brand-achieved { padding-top: 24px; }
+}

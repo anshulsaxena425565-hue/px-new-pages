@@ -41,7 +41,7 @@ function Plan({ plan, business }) {
         <div className="plan-rate">
           {rate ? <><strong>₹{rate}</strong> per {business ? "kg" : "500 g"}</> : <strong className="plan-custom">Custom pricing</strong>}
         </div>
-        <a className={`btn ${featured || business ? "btn-primary" : "btn-secondary"}`}
+        <a className="plan-action"
            href="https://seller.parcelx.in/register" aria-label={`Get started with ${plan.name}`}>
           Get started <span aria-hidden="true">→</span>
         </a>
@@ -63,47 +63,21 @@ const comparison = [
   ["Support", "support"],
 ];
 
-function PlanComparison({ business }) {
-  const [volume, setVolume] = useState(250);
-  const format = rate => "₹" + (volume * rate).toLocaleString("en-IN");
-  const unit = business ? "1 kg" : "500 g";
-  const [lite, pro] = plans;
-
+function PlanComparison() {
   return (
-    <section className="plan-compare" id="compare-plans" aria-labelledby="compare-title">
-      <div className="plan-calculator">
-        <div>
-          <h2 id="compare-title">What would you pay?</h2>
-          <p>Estimate monthly shipping for {unit} parcels.</p>
-          <label htmlFor="parcel-count">Parcels per month <output htmlFor="parcel-count">{volume.toLocaleString("en-IN")}</output></label>
-          <input id="parcel-count" type="range" min="1" max="2000" value={volume}
-            onChange={event => setVolume(event.target.valueAsNumber)} />
-          <div className="volume-scale" aria-hidden="true"><span>1</span><span>2,000</span></div>
-        </div>
-        <div className="plan-totals" aria-live="polite">
-          {!business && <div>Lite <strong>{format(lite.rate)}</strong></div>}
-          <div>Professional <strong>{format(business ? pro.businessRate : pro.rate)}</strong></div>
-          <p>{business ? `Based on ₹${pro.businessRate} per kg` :
-            `${format(lite.rate - pro.rate)} less with Professional at these rates`}</p>
-        </div>
-      </div>
-      <small>Illustration only. Each parcel uses the listed {unit} rate. Actual shipping charges may vary.{!business && " Enterprise rates are custom."}</small>
-      {!business && (
-        <details>
-          <summary>Compare plan features</summary>
-          <div className="plan-matrix">
-            <div>{plans.map(plan => <b key={plan.name}>{plan.name}</b>)}</div>
-            {comparison.map(([label, field]) => (
-              <div key={field}>
-                <strong>{label}</strong>
-                {plans.map(plan => <span key={plan.name}>{plan[field]}</span>)}
-              </div>
-            ))}
+    <details className="plan-compare">
+      <summary>Compare plan features</summary>
+      <div className="plan-matrix">
+        <div>{plans.map(plan => <b key={plan.name}>{plan.name}</b>)}</div>
+        {comparison.map(([label, field]) => (
+          <div key={field}>
+            <strong>{label}</strong>
+            {plans.map(plan => <span key={plan.name}>{plan[field]}</span>)}
           </div>
-          <p>All three plans include domestic shipping and automatic order sync.</p>
-        </details>
-      )}
-    </section>
+        ))}
+      </div>
+      <p>All three plans include domestic shipping and automatic order sync.</p>
+    </details>
   );
 }
 
@@ -130,14 +104,13 @@ export default function Pricing() {
           <button type="button" aria-pressed={!business} onClick={() => choose(false)}>B2C <span>To customers</span></button>
           <button type="button" aria-pressed={business} onClick={() => choose(true)}>B2B <span>To businesses</span></button>
         </div>
-        <a className="plan-skip" href="#compare-plans">Estimate monthly shipping ↓</a>
       </section>
       <section className="plan-list" aria-label="Shipping plans" aria-live="polite">
         {plans.filter(plan => !business || plan.businessRate).map(plan =>
           <Plan key={plan.name + business} plan={plan} business={business} />
         )}
       </section>
-      <PlanComparison business={business} />
+      {!business && <PlanComparison />}
       <div className="plan-help">
         <div>
           <h2>Need help choosing a plan?</h2>

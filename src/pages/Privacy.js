@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { Helmet } from 'react-helmet'
-import privacyArt from '../images/Privacy-Policy.png'
+import privacyArt from '../images/privacy-shield.webp'
 import './Privacy.css'
 
 const sections = [
@@ -185,7 +185,7 @@ export default function Privacy() {
           <a href="#rights">Your rights ↓</a>
           <a href="#contact">Contact us ↓</a>
         </div>
-        <img src={privacyArt} alt="" width="1254" height="1254" />
+        <img src={privacyArt} alt="" width="800" height="800" />
       </div>
       <div className="policy-layout">
         <nav aria-label="Policy contents">

@@ -1,3 +1,4 @@
+import "./HomeFeatureMotion.css";
 import React , { useState, useEffect } from "react";
 import { Helmet } from "react-helmet";
 import Specialoffer from "../includes/Specialoffer";
@@ -409,7 +410,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="section04">
+      <section className="section04 px-feature-motion">
         <div className="container-fluid">
             <div className="col-11 mx-auto">
                 <div className="section-heading">

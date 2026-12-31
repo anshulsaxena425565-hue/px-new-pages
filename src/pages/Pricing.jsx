@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import "./Pricing.css";
+import { Icon } from "@iconify/react";
 
 const plans = [
   {
@@ -40,7 +41,7 @@ function Plan({ plan, business }) {
       <div className="plan-intro">
         <div className="plan-heading">
           <div>
-            {featured && <span className="plan-badge">★ Popular</span>}
+            {featured && <span className="plan-badge"><Icon icon="ph:star-fill" aria-hidden="true" /> Popular</span>}
             <h2>{plan.name}</h2>
           </div>
           <span className={`plan-art ${plan.icon}`} aria-hidden="true" />
@@ -51,15 +52,15 @@ function Plan({ plan, business }) {
         </div>
         <a className="plan-action"
            href="https://seller.parcelx.in/register" aria-label={`Get started with ${plan.name}`}>
-          Get started <span aria-hidden="true">→</span>
+          Get started <Icon className="plan-arrow" icon="ph:arrow-right" aria-hidden="true" />
         </a>
       </div>
       <ul>
-        <li>{plan.channels}</li>
-        <li>{plan.labels} label customisation</li>
-        <li>{plan.support}</li>
-        <li>Automatic order sync</li>
-        <li>Domestic shipping</li>
+        <li><Icon className="plan-check" icon="ph:check-circle-fill" aria-hidden="true" />{plan.channels}</li>
+        <li><Icon className="plan-check" icon="ph:check-circle-fill" aria-hidden="true" />{plan.labels} label customisation</li>
+        <li><Icon className="plan-check" icon="ph:check-circle-fill" aria-hidden="true" />{plan.support}</li>
+        <li><Icon className="plan-check" icon="ph:check-circle-fill" aria-hidden="true" />Automatic order sync</li>
+        <li><Icon className="plan-check" icon="ph:check-circle-fill" aria-hidden="true" />Domestic shipping</li>
       </ul>
     </article>
   );
@@ -74,7 +75,7 @@ const comparison = [
 function PlanComparison() {
   return (
     <details className="plan-compare">
-      <summary>Compare plan features</summary>
+      <summary>Compare plan features <Icon className="plan-caret" icon="ph:caret-down" aria-hidden="true" /></summary>
       <div className="plan-matrix">
         <div>{plans.map(plan => <b key={plan.name}>{plan.name}</b>)}</div>
         {comparison.map(([label, field]) => (
@@ -124,7 +125,7 @@ export default function Pricing() {
           <h2>Need help choosing a plan?</h2>
           <p>Tell us what you ship and where you sell. Our team can help you compare options.</p>
         </div>
-        <Link to="/contact-us">Talk to our team <span aria-hidden="true">↗</span></Link>
+        <Link to="/contact-us">Talk to our team <Icon icon="ph:arrow-up-right" aria-hidden="true" /></Link>
       </div>
     </main>
   );

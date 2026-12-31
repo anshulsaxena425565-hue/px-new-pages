@@ -18,9 +18,7 @@ import brand_09 from "../images/brand/brand09.png";
 import brand_10 from "../images/brand/brand10.png";
 import FeaturesComp from "../component/FeaturesComp";
 import { Link } from "react-router-dom";
-import home_gif_1 from "../images/gif/home-gif.png";
-import home_gif_2 from "../images/Dashboard_V2-2.png";
-import home_gif_3 from "../images/r-home.svg";
+import HeroDashboard from "../component/HeroDashboard";
 import Clients from "../component/Clients";
 import ivrorder from '../images/ivr-order.png';
 import india from '../images/india-map.png';
@@ -184,8 +182,7 @@ export default function Home() {
       <section className="section-top-img">
         <div className="container-fluid">
           <div className="col-md-11 mx-auto d-flex justify-content-center">
-            <img src={home_gif_1} className="img-fluid top-img d-sm-block d-none" />
-            <img src={home_gif_3} className="img-fluid top-img d-sm-none d-block" />
+            <HeroDashboard />
           </div>
           <div className="orenge-box-section">
             <div className="brand-achieved">

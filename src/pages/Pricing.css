@@ -124,3 +124,18 @@
 @media (prefers-reduced-motion: no-preference) {
   .plan-compare[open] .plan-matrix { animation: plan-enter .3s ease-out; }
 }
+
+/* Phosphor UI icons; retain original plan illustrations. */
+.px-pricing .plan li::before,.px-pricing .plan-compare summary::after {content:none;}
+.px-pricing .plan li {align-items:flex-start;}
+.px-pricing .plan-check {flex:none;width:20px;height:20px;margin-top:2px;color:#b34100;}
+.px-pricing .plan-badge {display:inline-flex;align-items:center;gap:5px;}
+.px-pricing .plan-arrow,.px-pricing .plan-caret,.px-pricing .plan-help a svg {width:20px;height:20px;flex:none;vertical-align:middle;}
+.px-pricing .plan-caret {color:var(--color-primary);}
+.px-pricing .plan-compare[open] .plan-caret {transform:rotate(180deg);}
+.px-pricing .plan-compare summary::-webkit-details-marker {display:none;}
+@media (hover:hover) and (pointer:fine) {.px-pricing .plan:hover .plan-check {color:#ff994e;}}
+@media (prefers-reduced-motion:no-preference) {
+ .px-pricing .plan-arrow,.px-pricing .plan-caret {transition:transform .25s ease;}
+ .px-pricing .plan-action:is(:hover,:focus-visible) .plan-arrow {transform:translateX(4px);}
+}

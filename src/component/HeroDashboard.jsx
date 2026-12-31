@@ -20,7 +20,10 @@ function HeroDashboard() {
         <img src={dashboard} width={width} height={height} fetchPriority="high"
           alt="ParcelX dashboard with shipment totals, COD payouts, shipment status and shipment count" />
         {panels.map(([x, y, w, h], index) => (
-          <span key={index} className="dashboard-panel" aria-hidden="true" style={{
+          <span key={index} className={`dashboard-panel${index === 12 ? " dashboard-status-chart" : index === 13 ? " dashboard-count-chart" : ""}`} aria-hidden="true" onPointerMove={index === 13 ? (event) => {
+            const bounds = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty("--chart-x", `${Math.max(8, Math.min(96, (event.clientX - bounds.left) / bounds.width * 100))}%`);
+          } : undefined} style={{
             left: `${100 * x / width}%`, top: `${100 * y / visibleHeight}%`,
             width: `${100 * w / width}%`, height: `${100 * h / visibleHeight}%`,
             backgroundSize: `${100 * width / w}% ${100 * height / h}%`,

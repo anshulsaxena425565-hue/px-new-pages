@@ -1,131 +1,98 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
+import "./Pricing.css";
+
 const plans = [
   {
-    name: "Lite",
-    monthly: '26/500gms',
-    yearly: 990,
-    des: 'A free and simplified plan best for social, small and medium e-commerce sellers',
-    features: [
-      { text: "Call, Email & Chat Support", available: true },
-      { text: "1 Ecommerce Channnel", available: true },
-      { text: "Automated Channel Order Sync", available: true },
-      { text: "Limited Label Customization", available: true },
-      { text: "Domestic Shipping", available: true },
-    ],
+    name: "Lite", rate: 26,
+    description: "A free plan for social sellers and small stores using one channel.",
+    channels: "1 e-commerce channel", labels: "Limited",
+    support: "Phone, email and chat", icon: "parcel"
   },
   {
-    name: "Professional",
-    monthly: '20/500gms',
-    yearly: '7/KG',
-    des: 'Dynamic plans for sellers who sell on multiple marketplaces and websites',
-    features: [
-      { text: "Shared Support Team", available: true },
-      { text: "Multiple Ecommerce Channel Integrations", available: true },
-      { text: "Priority Support", available: true },
-      { text: "UnLimited Label Customization", available: true },
-      { text: "Automated Channel Order Sync", available: true },
-      { text: "Domestic Shipping", available: true }
-    ],
-    popular: true,
+    name: "Professional", rate: 20, businessRate: 7,
+    description: "For sellers managing orders across marketplaces and online stores.",
+    channels: "Multiple e-commerce channels", labels: "Unlimited",
+    support: "Priority support from a shared team", icon: "van"
   },
   {
     name: "Enterprise",
-    monthly: 'Shipping Solution',
-    yearly: 2990,
-    des: 'Get an exclusive plan tailored to meet your business needs',
-    features: [
-      { text: "Dedicated Account Manager", available: true },
-      { text: "Customized Integrations", available: true },
-      { text: "UnLimited Label Customization", available: true },
-      { text: "Automated Channel Order Sync", available: true },
-      { text: "Domestic Shipping", available: true },
-    ],
-  },
+    description: "For businesses that need custom integrations and a dedicated contact.",
+    channels: "Custom integrations", labels: "Unlimited",
+    support: "Dedicated account manager", icon: "warehouse"
+  }
 ];
 
-function Pricing() {
-  const [yearly, setYearly] = useState(false);
-  const [activeFAQ, setActiveFAQ] = useState(null);
-  const filteredPlans = yearly
-  ? plans.filter(plan => plan.name === "Professional")
-  : plans;
-  
-  useEffect(() => {
-    const saved = localStorage.getItem("pricingType");
-    if (saved === "yearly") setYearly(true);
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem("pricingType", yearly ? "yearly" : "monthly");
-  }, [yearly]);
-
+function Plan({ plan, business }) {
+  const rate = business ? plan.businessRate : plan.rate;
+  const featured = plan.businessRate && !business;
   return (
-    <div className="pricing-page">
-      <Helmet>
-          <title>Parcelx - Prcing</title>
-      </Helmet>
-      <section className="section01 text-center">
-        <h2 className="heading">
-          Powerful features for <span>Shipping World</span>
-        </h2>
-        <p>Choose a plan that’s right for you</p>
-
-        <div className="pricing-toggle">
-          <span>B2C</span>
-          <label className="switch">
-            <input
-              type="checkbox"
-              checked={yearly}
-              onChange={() => setYearly(!yearly)}
-            />
-            <span className="slider"></span>
-          </label>
-          <span>
-            B2B
-          </span>
-        </div>
-      </section>
-
-      <section className="pricing-cards">
-        <div className="container-fluid">
-          <div className="col-md-11 mx-auto">
-            <div className="row justify-content-md-center">
-              {filteredPlans.map((plan, index) => (
-                <div className="col-md-4 col-sm-6 mb-3" key={index}>
-                  <div className={`card ${plan.name.toLowerCase()} ${plan.popular ? "popular" : ""}`}>
-                    <h3>{plan.name}</h3>
-                    <p>{plan.des}</p>
-                    <a href="https://seller.parcelx.in/register" className="btn btn-primary mb-2">Get Started Now</a>
-
-                    <div className="price">
-                      ₹{yearly ? plan.yearly : plan.monthly}
-                      <span className="period">
-                        {yearly}
-                      </span>
-                    </div>
-
-                    <ul>
-                      {plan.features.map((f, i) => (
-                        <li key={i}>
-                          <div className="icon">
-                            <i className={`fal ${f.available ? "fa-check" : "fa-times"}`}></i>
-                          </div>
-                          <div>
-                            {f.text}
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
-            </div>
+    <article className={featured ? "plan featured" : "plan"}>
+      <div className="plan-intro">
+        <div className="plan-heading">
+          <div>
+            {featured && <span className="plan-badge">Popular</span>}
+            <h2>{plan.name}</h2>
           </div>
+          <span className={`plan-art ${plan.icon}`} aria-hidden="true" />
         </div>
-      </section>
-    </div>
+        <p>{business ? "For businesses shipping goods to retailers, distributors and other businesses." : plan.description}</p>
+        <div className="plan-rate">
+          {rate ? <><strong>₹{rate}</strong> per {business ? "kg" : "500 g"}</> : <strong className="plan-custom">Custom pricing</strong>}
+        </div>
+        <a className={`btn ${featured || business ? "btn-primary" : "btn-secondary"}`}
+           href="https://seller.parcelx.in/register" aria-label={`Get started with ${plan.name}`}>
+          Get started <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <ul>
+        <li>{plan.channels}</li>
+        <li>{plan.labels} label customisation</li>
+        <li>{plan.support}</li>
+        <li>Automatic order sync</li>
+        <li>Domestic shipping</li>
+      </ul>
+    </article>
   );
 }
 
-export default Pricing;
+export default function Pricing() {
+  const [business, setBusiness] = useState(() => {
+    try { return localStorage.getItem("pricingType") === "yearly"; }
+    catch { return false; }
+  });
+
+  function choose(value) {
+    setBusiness(value);
+    // Keep existing sellers’ preferences compatible with the original switch.
+    try { localStorage.setItem("pricingType", value ? "yearly" : "monthly"); }
+    catch { /* Storage may be disabled. The selection still works for this visit. */ }
+  }
+
+  return (
+    <main className="px-pricing">
+      <Helmet><title>Shipping Plans &amp; Pricing | ParcelX</title></Helmet>
+      <section className="plan-hero">
+        <h1>Shipping plans that <em>fit your business.</em></h1>
+        <p>Compare shipping rates, store integrations and support for the way you sell.</p>
+        <div className="plan-switch" data-business={business} role="group" aria-label="Shipping type">
+          <button type="button" aria-pressed={!business} onClick={() => choose(false)}>B2C <span>To customers</span></button>
+          <button type="button" aria-pressed={business} onClick={() => choose(true)}>B2B <span>To businesses</span></button>
+        </div>
+      </section>
+      <section className="plan-list" aria-label="Shipping plans" aria-live="polite">
+        {plans.filter(plan => !business || plan.businessRate).map(plan =>
+          <Plan key={plan.name + business} plan={plan} business={business} />
+        )}
+      </section>
+      <div className="plan-help">
+        <div>
+          <h2>Need help choosing a plan?</h2>
+          <p>Tell us what you ship and where you sell. Our team can help you compare options.</p>
+        </div>
+        <Link to="/contact-us">Talk to our team <span aria-hidden="true">↗</span></Link>
+      </div>
+    </main>
+  );
+}

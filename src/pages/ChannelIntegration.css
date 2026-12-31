@@ -1,0 +1,65 @@
+.integration-network .integration-card {
+  height: calc(100% - 24px);
+  padding: clamp(16px, 1.8vw, 28px);
+  background: white;
+  box-shadow: 0 5px 18px #18181806;
+}
+.integration-card p { font-size: 15px; line-height: 1.65; color: #474747; }
+.integration-logos {
+  display: grid;
+  grid-template-columns: 39% 1fr 27%;
+  gap: 3%;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.integration-logos img { width: 100%; height: 48px; object-fit: contain; object-position: left; }
+.integration-logos img:last-child { object-position: right; }
+.integration-link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#dedede, #dedede) center / 100% 1px no-repeat;
+}
+.integration-link svg {
+  width: 32px; padding: 6px; z-index: 1;
+  border-radius: 50%; background: #fff3ea; color: #cc4d00;
+}
+.integration-network .nav-link:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.integration-network .integration-card:active { border-color: var(--color-primary); }
+@media (hover: hover) and (pointer: fine) {
+  .integration-network .integration-card:hover {
+    --sync-duration: .9s;
+    border-color: #ffad75;
+    background: radial-gradient(ellipse at top, #fff4eb, white 72%);
+    box-shadow: 0 16px 32px -15px #74320f40;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .integration-card { transition: transform .24s, border-color .24s, box-shadow .24s; }
+  .integration-network .tab-pane.active .integration-logos { animation: channel-enter .35s ease-out; }
+  .integration-card.syncing { --sync-duration: .9s; }
+  .integration-link::before, .integration-link::after {
+    content: ""; position: absolute; top: calc(50% - 3px); left: 0;
+    width: 6px; height: 6px; border-radius: 50%; opacity: 0;
+    background: var(--color-primary); box-shadow: 0 0 8px #ff660080;
+    animation: channel-pulse var(--sync-duration) ease-in-out;
+  }
+  .integration-link::after { animation-direction: reverse; }
+  .integration-link svg { animation: channel-sync var(--sync-duration) ease-in-out; }
+  .integration-logos img:last-child { animation: channel-receive var(--sync-duration) ease-out; }
+  .integration-card:active { transform: scale(.985); }
+  @media (hover: hover) and (pointer: fine) {
+    .integration-card:hover { transform: translateY(-4px); }
+  }
+}
+@keyframes channel-enter { from { opacity: 0; transform: translateY(8px); } }
+@keyframes channel-pulse {
+  0% { left: 0; }
+  15%, 85% { opacity: 1; }
+  100% { left: calc(100% - 6px); }
+}
+@keyframes channel-sync {
+  50% { color: white; background: #e35400; box-shadow: 0 0 0 6px #ff660018; }
+  100% { transform: rotate(360deg); }
+}
+@keyframes channel-receive { 75% { transform: scale(1.06); } }

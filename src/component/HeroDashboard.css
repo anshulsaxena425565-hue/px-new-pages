@@ -160,3 +160,29 @@
   .dashboard-activity-icon { width: 4cqw; height: 4cqw; }
 }
 @media (max-width: 480px) { .dashboard-activity { display: none; } }
+
+/* Animated chart inspection, using the original chart data artwork. */
+.dashboard-count-chart::after {
+  content: ""; position: absolute; pointer-events: none; z-index: 1;
+  top: 24%; bottom: 12%; left: var(--chart-x, 12%); width: 1px;
+  background: #64748b; opacity: .55;
+  box-shadow: 0 0 0 3px #64748b12;
+}
+.dashboard-status-chart::after {
+  content: ""; position: absolute; pointer-events: none;
+  inset: 22% 8% 9%; border: 1px solid #64748b30;
+  border-radius: 50%; opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard-count-chart::after { animation: px-chart-inspect 8s ease-in-out infinite alternate; }
+  .dashboard-status-chart::after { animation: px-status-breathe 3.5s ease-in-out infinite; }
+  @keyframes px-chart-inspect { from { left: 10%; } to { left: 94%; } }
+  @keyframes px-status-breathe { 0%,100% { opacity: 0; transform: scale(.94); } 50% { opacity: .65; transform: scale(1); } }
+}
+@media (hover: hover) and (pointer: fine) {
+  .dashboard-count-chart:hover::after { animation: none; left: var(--chart-x, 50%); opacity: .9; transform: translateY(-1.35cqw); }
+  .dashboard-status-chart:hover::after { animation: none; opacity: .65; transform: translateY(-1.35cqw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-count-chart:not(:hover)::after { opacity: 0; }
+}

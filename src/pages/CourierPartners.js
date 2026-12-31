@@ -1,11 +1,11 @@
 import React from 'react'
 import { Helmet } from 'react-helmet'
-import Counter from '../component/Counter'
+import './CourierPartners.css'
 import SecondaryBtn from '../component/btn/SecondaryBtn'
 import pxImg01 from '../images/px-img-13.png'
 import Tabs from '../component/Tabs'
 import MainTestimonial from "../component/slider/MainTestimonial" 
-import Blog from '../component/Blog'
+
 import Cta from '../component/Cta'
 import logo from '../images/courier/courier-logo01.png'
 import logo01 from '../images/courier/courier-logo02.png'
@@ -31,6 +31,53 @@ import logo20 from '../images/courier/courier-logo21.png'
 import logo21 from '../images/courier/courier-logo22.png'
 import logo22 from '../images/courier/courier-logo23.png'
 import logo23 from '../images/courier/courier-logo24.png'
+const partnerNames = new Map([
+    [logo, "Xpressbees"], [logo01, "Delhivery"], [logo02, "Blue Dart"], [logo03, "Ekart"],
+    [logo04, "DTDC"], [logo05, "Amazon Shipping"], [logo06, "Gati"], [logo07, "Shadowfax"],
+    [logo08, "Trackon"], [logo09, "Shree Maruti"], [logo10, "Abhilaya"], [logo11, "Rivigo"],
+    [logo12, "Pikndel"], [logo13, "Blitz"], [logo14, "Delhivery B2B"], [logo15, "India Post"],
+    [logo16, "Xpressbees B2B"], [logo17, "DVC Express"], [logo18, "Delhivery B2B 10 CFT"],
+    [logo19, "Delhivery B2B 6 CFT"], [logo20, "UPS"], [logo21, "FedEx"], [logo22, "Aramex"], [logo23, "DHL"]
+])
+
+function followPointer({ currentTarget, clientX, clientY, pointerType }) {
+    if (pointerType !== 'mouse') return
+    const { left, top } = currentTarget.getBoundingClientRect()
+    currentTarget.style.setProperty('--spot', `${clientX - left}px ${clientY - top}px`)
+}
+
+function drive({ currentTarget, pointerType, type }) {
+    if ((type === 'pointerenter') !== (pointerType === 'mouse')) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const truck = currentTarget.querySelector('.partner-road svg')
+    truck.getAnimations().forEach(animation => animation.cancel())
+    truck.animate([
+        { left: '0%', transform: 'translateX(0)', opacity: 0 },
+        { opacity: 1, offset: 0.12 },
+        { opacity: 1, offset: 0.84 },
+        { left: '100%', transform: 'translateX(-100%)', opacity: 0 }
+    ], { duration: 1050, easing: 'ease-in-out' })
+}
+
+function PartnerCard({ img, text }) {
+    return (
+        <article className="couriers-box partner-card" onPointerMove={followPointer}
+            onPointerEnter={drive} onPointerUp={drive}>
+            <img src={img} alt={partnerNames.get(img)} />
+            <div className="partner-road" aria-hidden="true">
+                <svg viewBox="0 0 32 24" width="30" height="24">
+                    <rect x="1" y="3" width="18" height="15" rx="3" fill="currentColor" />
+                    <path d="M20 8h6l5 6v4H20Z" fill="currentColor" />
+                    <path d="M22 10h3l3 4h-6Z" fill="white" />
+                    <path d="M5 10h9m-3-3 3 3-3 3" fill="none" stroke="white" strokeWidth="1.6" />
+                    <g fill="#252525" stroke="white"><circle cx="8" cy="19" r="4"/><circle cx="25" cy="19" r="4"/></g>
+                </svg>
+            </div>
+            <p>{text}</p>
+        </article>
+    )
+}
+
 function CourierPartners() {
     const tabsData = [
         {
@@ -114,21 +161,20 @@ function CourierPartners() {
                                 <SecondaryBtn text={'Get Started'} href='https://seller.parcelx.in/register'/>
                             </div>
                             <div className='col-md-4  text-md-end '>
-                                <img className='img-fluid right-image courier-img' src={pxImg01} />
+                                <img alt="" className='img-fluid right-image courier-img' src={pxImg01} />
                             </div>
                         </div>
                     </div>     
                 </div>
             </section>
-            <section className='section02'>
+            <section className='section02 partner-network'>
                 <div className='container-fluid'>
                     <div className='col-md-11 mx-auto'>
-                        <Tabs tabsData={tabsData} />
+                        <Tabs tabsData={tabsData} renderItem={item => <PartnerCard {...item} />} />
                     </div>
                 </div>
             </section>
             <MainTestimonial />
-            {/* <Blog /> */}
             <Cta />
         </div>
     )

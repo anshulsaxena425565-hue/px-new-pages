@@ -1,0 +1,39 @@
+.partner-network .partner-card {
+  height: calc(100% - 24px);
+  padding: clamp(18px, 2vw, 28px);
+  background: white;
+  box-shadow: 0 5px 18px #18181806;
+}
+.partner-card img { display: block; height: 48px; width: auto; max-width: 100%; object-fit: contain; object-position: left; transform-origin: left; }
+.partner-card p { color: #474747; line-height: 1.65; font-size: 15px; }
+.partner-road { position: relative; margin: 23px 0 18px; border-bottom: 1px dashed #d7d7d7; color: var(--color-primary); }
+.partner-road::before, .partner-road::after {
+  content: ""; position: absolute; width: 7px; height: 7px; border-radius: 50%;
+  top: -3px; background: #ddd;
+}
+.partner-road::after { right: 0; background: currentColor; }
+.partner-road svg { position: absolute; left: 0; bottom: -1px; opacity: 0; }
+.partner-network .nav-link:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.partner-network .partner-card:active { border-color: var(--color-primary); background: #fff8f2; }
+@media (hover: hover) and (pointer: fine) {
+  .partner-network .partner-card:hover {
+    border-color: #ffb786;
+    box-shadow: 0 14px 30px -12px #833a1030;
+    background: radial-gradient(190px circle at var(--spot, 80% 20%), #ff660018, transparent), white;
+  }
+  .partner-card:hover .partner-road { border-color: #ffac74; }
+  .partner-card:hover .partner-road::before { background: currentColor; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .partner-network .tab-pane.active .partner-card { animation: partner-enter .34s ease-out backwards; }
+  .partner-network .tab-pane.active .row > :nth-child(3n+2) .partner-card { animation-delay: .05s; }
+  .partner-network .tab-pane.active .row > :nth-child(3n) .partner-card { animation-delay: .1s; }
+  .partner-card { transition: transform .24s ease, border-color .24s, box-shadow .24s; }
+  .partner-card img { transition: transform .3s ease; }
+  .partner-card:active { transform: scale(.985); }
+  @media (hover: hover) and (pointer: fine) {
+    .partner-card:hover { transform: translateY(-4px); }
+    .partner-card:hover img { transform: scale(1.035); }
+  }
+}
+@keyframes partner-enter { from { opacity: 0; transform: translateY(10px); } }

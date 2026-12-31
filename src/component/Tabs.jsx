@@ -1,7 +1,7 @@
 // Tabs.jsx
 import React from "react";
 
-function Tabs({ tabsData }) {
+function Tabs({ tabsData, renderItem }) {
   return (
     <div>
       <nav>
@@ -29,10 +29,12 @@ function Tabs({ tabsData }) {
             <div className="row">
               {tab.items.map((item, i) => (
                 <div className="col-md-4 col-sm-6" key={i}>
-                  <div className="couriers-box">
-                    <img src={item.img} className="img-fluid" />
-                    <p>{item.text}</p>
-                  </div>
+                  {renderItem ? renderItem(item, i) : (
+                    <div className="couriers-box">
+                      <img src={item.img} className="img-fluid" />
+                      <p>{item.text}</p>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

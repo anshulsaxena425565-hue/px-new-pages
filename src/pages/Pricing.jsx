@@ -24,11 +24,19 @@ const plans = [
   }
 ];
 
+function trackGlow({ currentTarget: card, clientX, clientY, pointerType }) {
+  if (pointerType !== "mouse") return;
+  const { left, top } = card.getBoundingClientRect();
+  card.style.setProperty("--glow-position", `${clientX - left}px ${clientY - top}px`);
+}
+
 function Plan({ plan, business }) {
   const rate = business ? plan.businessRate : plan.rate;
   const featured = plan.businessRate && !business;
   return (
-    <article className={featured ? "plan featured" : "plan"}>
+    <article className={featured ? "plan featured" : "plan"}
+      onPointerEnter={trackGlow} onPointerMove={trackGlow}
+      onPointerLeave={event => event.currentTarget.style.removeProperty("--glow-position")}>
       <div className="plan-intro">
         <div className="plan-heading">
           <div>

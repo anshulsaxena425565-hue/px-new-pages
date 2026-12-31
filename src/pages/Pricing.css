@@ -32,7 +32,7 @@
 .plan.featured { border-color: #ffab72; box-shadow: 0 10px 32px #ff660012; }
 @media (hover: hover) and (pointer: fine) {
   .plan:hover {
-    background: radial-gradient(ellipse at top right, #51321f, transparent 40%), linear-gradient(145deg,#262628,#141414);
+    background: linear-gradient(145deg,#262628,#141414);
     color: white; border-color: #292929;
   }
   .plan:hover :is(h2,strong) { color: white; }
@@ -41,6 +41,17 @@
   .plan:hover li::before { background: #ff660026; color: #ff994e; }
   .plan:hover .plan-badge { color: #ffaf77; background: #ff660020; }
 }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .plan { position: relative; isolation: isolate; }
+  .plan:hover::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    pointer-events: none; z-index: -1;
+    background: radial-gradient(circle 230px at var(--glow-position, -300px -300px),
+      #ff660049, #ff66001f 48%, transparent 100%);
+    animation: glow-in .16s ease-out;
+  }
+}
+@keyframes glow-in { from { opacity: 0; } }
 .plan-art { filter: drop-shadow(0 9px 7px #0002); }
 .plan-heading { display: flex; align-items: center; justify-content: space-between; min-height: 100px; }
 .plan-heading h2 { font-size: clamp(24px, 2.1vw, 32px); }

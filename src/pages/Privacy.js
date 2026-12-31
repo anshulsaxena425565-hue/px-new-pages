@@ -175,7 +175,7 @@ export default function Privacy() {
   ))
 
   return (
-    <main className="privacy-page" id="policy-top">
+    <main className="privacy-page" id="policy-top" tabIndex={-1}>
       <Helmet><title>Privacy Policy | ParcelX</title></Helmet>
       <div className="policy-hero">
         <div>
@@ -191,12 +191,18 @@ export default function Privacy() {
         <nav aria-label="Policy contents">
           <div className="policy-index">
             <strong>On this page</strong>
-            {contents}
+            <div className="policy-links">{contents}</div>
           </div>
           <details ref={menu}>
             <summary>On this page</summary>
-            {contents}
+            <div className="policy-links">{contents}</div>
           </details>
+          <a className="policy-top" href="#policy-top" onClick={() => { menu.current.open = false }}>
+            Back to top
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 20V4m-7 7 7-7 7 7" />
+            </svg>
+          </a>
         </nav>
         <article ref={article}>
           {sections.map(({ id, title, body }, index) => (
@@ -207,7 +213,6 @@ export default function Privacy() {
           ))}
         </article>
       </div>
-      <a className="policy-top" href="#policy-top">Back to top ↑</a>
     </main>
   )
 }
